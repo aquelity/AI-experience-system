@@ -1,0 +1,43 @@
+{
+  "name": "@aquelity/methods",
+  "version": "0.1.8",
+  "description": "CLI for installing and managing Aquelity Human–AI Operating Methods",
+  "type": "module",
+  "bin": {
+    "aquelity": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "lib/catalog-schema.mjs",
+    "README.md",
+    "README.en-US.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node ./scripts/clean.mjs",
+    "build:assets": "node ./scripts/build-assets.mjs",
+    "build": "node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json",
+    "test": "node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json && node --test test/*.test.mjs",
+    "prepack": "node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.8.4",
+    "chalk": "^5.4.1",
+    "commander": "^14.0.1",
+    "env-paths": "^3.0.0",
+    "fs-extra": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3"
+  },
+  "license": "Apache-2.0"
+}

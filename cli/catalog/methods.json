@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "methods": [
+    {
+      "methodId": "ai-experience-system",
+      "language": "zh-CN",
+      "enabled": true,
+      "sourcePackageDirectory": "AI经验体系方法论",
+      "packageDirectory": "01_AI经验体系方法论",
+      "projectPayloadDirectory": "AI经验体系",
+      "files": {
+        "index": "00_AI经验总索引.md",
+        "pitfalls": "01_避坑指南.md",
+        "shortExperience": "02_问题处理短经验.md",
+        "specialDirectory": "专项经验",
+        "agentRules": "AGENTS.md",
+        "version": "VERSION.md",
+        "initializationPrompt": "初始化提示词_AI用.md",
+        "mergePrompt": "跨项目合并提示词_AI用.md",
+        "mergeMethodology": "跨项目合并方法论.md"
+      },
+      "versionLabels": {
+        "methodology": "当前方法论版本：",
+        "baseline": "当前 AI 经验体系基线版本："
+      }
+    },
+    {
+      "methodId": "ai-experience-system",
+      "language": "en-US",
+      "enabled": true,
+      "sourcePackageDirectory": "AI-Experience-System-Methodology",
+      "packageDirectory": "01_AI-Experience-System-Methodology",
+      "projectPayloadDirectory": "ai-experience-system",
+      "files": {
+        "index": "00_ai-experience-index.md",
+        "pitfalls": "01_pitfall-guide.md",
+        "shortExperience": "02_short-troubleshooting-experiences.md",
+        "specialDirectory": "specialized-experiences",
+        "agentRules": "AGENTS.md",
+        "version": "VERSION.md",
+        "initializationPrompt": "initialization-prompt-for-ai.md",
+        "mergePrompt": "cross-project-merge-prompt-for-ai.md",
+        "mergeMethodology": "cross-project-merge-methodology.md"
+      },
+      "versionLabels": {
+        "methodology": "Current methodology version: ",
+        "baseline": "Current AI Experience System baseline version: "
+      }
+    }
+  ]
+}

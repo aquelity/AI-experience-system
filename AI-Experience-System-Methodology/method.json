@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "methodId": "ai-experience-system",
+  "methodologyNumber": "01",
+  "displayName": "AI Experience System",
+  "packageDirectory": "01_AI-Experience-System-Methodology",
+  "methodologyVersion": "AES-EN-1.0",
+  "baselineVersion": "AES-EN-0.1",
+  "language": "en-US",
+  "projectPayloadDirectory": "ai-experience-system",
+  "agentRulesFile": "AGENTS.md",
+  "seriesSeedFile": "assets/series/seed.aqf",
+  "profile": {
+    "title": "AI Experience System",
+    "basis": "author-estimate",
+    "operatingMode": "project-mirror",
+    "radar": {
+      "automationLevel": 4,
+      "projectGenerality": 4,
+      "activationEase": 4,
+      "maintenanceEase": 3,
+      "outputLongevity": 5
+    },
+    "primaryConsumer": "ai-first",
+    "maintenanceEffortSplit": {
+      "human": 10,
+      "ai": 90
+    },
+    "decisionAuthority": "human-led",
+    "applicableScenarios": [
+      "Cross-domain",
+      "Individual",
+      "Multi-project"
+    ],
+    "systemCharacteristics": [
+      "File-based",
+      "Continuous accumulation",
+      "Cross-project reuse"
+    ],
+    "rationale": {
+      "automationLevel": "AI handles most routine retrieval, application, and incremental capture; people still initiate and review merging and distribution.",
+      "projectGenerality": "The method works across domains. Current examples mainly come from engineering, and not every short-lived task warrants adopting it.",
+      "activationEase": "A small amount of file copying and rule setup gets it running; existing projects also need an initial experience capture.",
+      "maintenanceEase": "Incremental experience needs periodic review and merging, followed by updates to project mirrors.",
+      "outputLongevity": "Verified experience can accumulate over time, remain versioned, and be reused across projects."
+    },
+    "maintenanceScope": "Estimated for a typical individual working across multiple projects, including routine experience maintenance and periodic merging and distribution, but excluding the initial system design. Actual effort varies by project and agent behavior.",
+    "disclaimer": "The author’s assessment and estimated maintenance split describe the current project mirror mode. They are not measured working hours, shares of value, or decision authority. No overall score is calculated."
+  }
+}

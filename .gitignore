@@ -1,0 +1,23 @@
+# Generated CLI files; source assets at repository root remain tracked.
+/cli/node_modules/
+/cli/dist/
+/cli/assets/
+/cli/package-artifacts/
+/cli/scripts/.tmp/
+
+# Dependencies, local configuration and temporary output.
+node_modules/
+.pnpm-store/
+.npmrc
+.env
+.env.*
+!.env.example
+*.tgz
+*.log
+*.tmp
+coverage/
+.cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

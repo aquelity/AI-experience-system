@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="428" viewBox="0 0 640 428" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">AI 经验体系方法论画像</title>
+<desc id="description">自动化程度 4/5；项目通用性 4/5；启用轻量度 4/5；运维轻量度 3/5；产物长效性 5/5。人 10%、AI 90%，维护分工估计，非实测。作者依据当前镜像模式作出的特征评估与维护分工估计，非实测工时、价值贡献或决策权比例；不计算综合总分。</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#18253e;font-size:18px}.muted{fill:#52627b;font-size:14px}.label{fill:#66758c;font-size:15px}.value{font-size:21px;font-weight:600}.score{fill:#315ee8;font-weight:600}</style>
+<rect x="1" y="1" width="638" height="426" rx="18" fill="#fff" stroke="#dce4f0"/>
+<path d="M19 1 H621 Q639 1 639 19 V57 H1 V19 Q1 1 19 1" fill="#f4f7ff"/>
+<text x="24" y="36" font-weight="600" font-size="20">方法论画像</text>
+<text x="616" y="35" text-anchor="end" class="muted">AI 经验体系</text>
+<polygon points="161,185 179.07,198.13 172.17,219.37 149.83,219.37 142.93,198.13" fill="none" stroke="#dce4f0"/>
+<polygon points="161,166 197.14,192.26 183.34,234.74 138.66,234.74 124.86,192.26" fill="none" stroke="#dce4f0"/>
+<polygon points="161,147 215.21,186.39 194.5,250.11 127.5,250.11 106.79,186.39" fill="none" stroke="#dce4f0"/>
+<polygon points="161,128 233.28,180.51 205.67,265.49 116.33,265.49 88.72,180.51" fill="none" stroke="#dce4f0"/>
+<polygon points="161,109 251.35,174.64 216.84,280.86 105.16,280.86 70.65,174.64" fill="none" stroke="#dce4f0"/>
+<path d="M161 204 L161 109" stroke="#dce4f0"/>
+<path d="M161 204 L251.35 174.64" stroke="#dce4f0"/>
+<path d="M161 204 L216.84 280.86" stroke="#dce4f0"/>
+<path d="M161 204 L105.16 280.86" stroke="#dce4f0"/>
+<path d="M161 204 L70.65 174.64" stroke="#dce4f0"/>
+<text x="166" y="188" class="muted" style="font-size:10px">1</text>
+<text x="166" y="169" class="muted" style="font-size:10px">2</text>
+<text x="166" y="150" class="muted" style="font-size:10px">3</text>
+<text x="166" y="131" class="muted" style="font-size:10px">4</text>
+<text x="166" y="112" class="muted" style="font-size:10px">5</text>
+<polygon points="161,128 233.28,180.51 205.67,265.49 127.5,250.11 70.65,174.64" fill="#315ee8" fill-opacity="0.12" stroke="#315ee8" stroke-width="2.5"/>
+<circle cx="161" cy="128" r="4" fill="#315ee8" stroke="white" stroke-width="2"/>
+<circle cx="233.28" cy="180.51" r="4" fill="#315ee8" stroke="white" stroke-width="2"/>
+<circle cx="205.67" cy="265.49" r="4" fill="#315ee8" stroke="white" stroke-width="2"/>
+<circle cx="127.5" cy="250.11" r="4" fill="#315ee8" stroke="white" stroke-width="2"/>
+<circle cx="70.65" cy="174.64" r="4" fill="#315ee8" stroke="white" stroke-width="2"/>
+<text x="161" y="89" text-anchor="middle">自动化程度 4/5</text>
+<text x="264" y="153" text-anchor="middle">项目通用性</text>
+<text x="264" y="177" text-anchor="middle" class="score">4/5</text>
+<text x="237" y="308" text-anchor="middle">启用轻量度</text>
+<text x="237" y="332" text-anchor="middle" class="score">4/5</text>
+<text x="78" y="308" text-anchor="middle">运维轻量度</text>
+<text x="78" y="332" text-anchor="middle" class="score">3/5</text>
+<text x="59" y="153" text-anchor="middle">产物长效性</text>
+<text x="59" y="177" text-anchor="middle" class="score">5/5</text>
+<text x="161" y="364" text-anchor="middle" class="muted">统一 1–5 级 · 不计算总分</text>
+<path d="M321 83 V389" stroke="#e7edf5"/>
+<text x="351" y="94" class="label">主要使用对象</text>
+<text x="351" y="123" class="value">AI 主用</text>
+<text x="351" y="157" class="label">关键决策归属</text>
+<text x="351" y="186" class="value">人主导</text>
+<text x="351" y="220" class="label">维护投入比（估计）</text>
+<text x="351" y="250" font-weight="600">人 10%</text>
+<text x="597" y="250" text-anchor="end" font-weight="600">AI 90%</text>
+<rect x="351" y="265" width="246" height="10" rx="5" fill="#315ee8"/>
+<rect x="351" y="265" width="24.6" height="10" rx="5" fill="#f59e0b"/>
+<text x="351" y="309" class="label">适用范围 · 项目镜像模式</text>
+<text x="351" y="339" font-size="17">跨领域方法 · 个人</text>
+<text x="351" y="363" font-size="17">多项目</text>
+<text x="320" y="413" text-anchor="middle" class="muted">作者评估，非实测工时；投入比不代表价值或决策权。</text>
+</svg>

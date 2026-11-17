@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aquelity Method Profile",
+  "description": "Validates profile in method.json, not the entire manifest. The validator must also check that human and AI shares sum to 100.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "basis",
+    "operatingMode",
+    "radar",
+    "primaryConsumer",
+    "maintenanceEffortSplit",
+    "decisionAuthority",
+    "applicableScenarios",
+    "systemCharacteristics",
+    "rationale",
+    "maintenanceScope",
+    "disclaimer"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30
+    },
+    "basis": {
+      "const": "author-estimate"
+    },
+    "operatingMode": {
+      "enum": [
+        "project-mirror"
+      ]
+    },
+    "radar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automationLevel",
+        "projectGenerality",
+        "activationEase",
+        "maintenanceEase",
+        "outputLongevity"
+      ],
+      "properties": {
+        "automationLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "projectGenerality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "activationEase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "maintenanceEase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "outputLongevity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "primaryConsumer": {
+      "enum": [
+        "ai-first",
+        "human-first",
+        "human-and-ai"
+      ]
+    },
+    "maintenanceEffortSplit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human",
+        "ai"
+      ],
+      "properties": {
+        "human": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ai": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "decisionAuthority": {
+      "enum": [
+        "human-led",
+        "hybrid",
+        "ai-led-bounded"
+      ]
+    },
+    "applicableScenarios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      }
+    },
+    "systemCharacteristics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      }
+    },
+    "rationale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automationLevel",
+        "projectGenerality",
+        "activationEase",
+        "maintenanceEase",
+        "outputLongevity"
+      ],
+      "properties": {
+        "automationLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "projectGenerality": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "activationEase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "maintenanceEase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "outputLongevity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "maintenanceScope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    }
+  }
+}

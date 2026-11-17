@@ -1,0 +1,12 @@
+{
+  "format": "aquelity-key-seed",
+  "schemaVersion": 1,
+  "seriesId": "aquelity-human-ai-operating-methods",
+  "seedId": "ai-experience-system.seed.1",
+  "methodId": "ai-experience-system",
+  "encoding": "base64",
+  "shareBytes": 32,
+  "keyShare": "gNxEkE0W4xKz15EK+2uRNvnaCXbLCjE+IyqtD7UqqII=",
+  "shareSha256": "4c60298c429b04fefe6784e3cfad4198c637d73b3a19b0b8b3b5b6239d0b6ac3",
+  "combination": "xor-256-all-required-v1"
+}

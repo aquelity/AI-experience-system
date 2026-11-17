@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "methodId": "ai-experience-system",
+  "methodologyNumber": "01",
+  "displayName": "AI Experience System",
+  "packageDirectory": "01_AI经验体系方法论",
+  "methodologyVersion": "AES-ZH-1.0",
+  "baselineVersion": "AES-ZH-0.4",
+  "language": "zh-CN",
+  "projectPayloadDirectory": "AI经验体系",
+  "agentRulesFile": "AGENTS.md",
+  "seriesSeedFile": "assets/series/seed.aqf",
+  "profile": {
+    "title": "AI 经验体系",
+    "basis": "author-estimate",
+    "operatingMode": "project-mirror",
+    "radar": {
+      "automationLevel": 4,
+      "projectGenerality": 4,
+      "activationEase": 4,
+      "maintenanceEase": 3,
+      "outputLongevity": 5
+    },
+    "primaryConsumer": "ai-first",
+    "maintenanceEffortSplit": { "human": 10, "ai": 90 },
+    "decisionAuthority": "human-led",
+    "applicableScenarios": ["跨领域方法", "个人", "多项目"],
+    "systemCharacteristics": ["文件化", "持续积累", "跨项目复用"],
+    "rationale": {
+      "automationLevel": "日常检索、应用和增量记录主要由 AI 执行；合并与分发仍需人主动驱动和检查。",
+      "projectGenerality": "方法可跨领域复用，当前模板示例主要来自工程实践，并非所有短期任务都值得引入。",
+      "activationEase": "少量文件复制和规则接入即可启用；已有项目还需首次经验追加。",
+      "maintenanceEase": "需要定期筛选、合并增量并更新各项目镜像。",
+      "outputLongevity": "已验证经验可持续积累、版本追踪并在多个项目中长期复用。"
+    },
+    "maintenanceScope": "典型个人多项目工作流，包括日常经验维护和周期合并、分发，不包括首次设计体系；实际投入随项目和 Agent 执行情况变化。",
+    "disclaimer": "作者依据当前镜像模式作出的特征评估与维护分工估计，非实测工时、价值贡献或决策权比例；不计算综合总分。"
+  }
+}
