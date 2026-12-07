@@ -71,7 +71,7 @@ Both the CLI and manual steps below use project mirror mode.
 
 If you are comfortable with terminal commands, use the CLI:
 
-See the [CLI guide](cli/README.en-US.md) for installation options and the full parameter reference.
+See the [CLI guide](cli/README.md) for installation options and the full parameter reference.
 
 ```bash
 npx @aquelity/methods@latest --ui-lang en-US init ai-experience-system --root "your-long-term-storage-directory" --project "your-project-path" --lang en-US
@@ -254,7 +254,7 @@ Where:
 - `--root` selects where to store your Aquelity methodologies. The CLI creates an `Aquelity` folder inside it. The English package is stored at `chosen-directory/Aquelity/Methods/01_AI-Experience-System-Methodology/`; its `ai-experience-system/` folder is your local distributable baseline;
 - `--project` is the root directory of the project you want to onboard.
 
-The first language prompt is bilingual. Complete Chinese and English packages are available. These examples select English content with `--lang en-US` and an English interface with `--ui-lang en-US`. For a new unattended installation, also add `--yes`; an existing project can inherit its actual content language. The CLI never silently switches or migrates content languages. See [language selection](cli/README.en-US.md#language-selection) for filtering and safety rules.
+The first language prompt is bilingual. Complete Chinese and English packages are available. These examples select English content with `--lang en-US` and an English interface with `--ui-lang en-US`. For a new unattended installation, also add `--yes`; an existing project can inherit its actual content language. The CLI never silently switches or migrates content languages. See [language selection](cli/README.md#language-selection) for filtering and safety rules.
 
 ### Option 2: Manual Installation
 
@@ -396,7 +396,7 @@ On macOS or Linux, use paths such as `/Users/you/projects/app-a/ai-experience-sy
 
 After reviewing the merge, copy the baseline package's inner `ai-experience-system` folder back to each project's root, replacing its old mirror. Confirm first that each project's increments have been merged or safely retained; never overwrite unmerged work or unrelated project files.
 
-For projects onboarded and registered through the CLI, preview distribution with `npx @aquelity/methods@latest --ui-lang en-US sync-all ai-experience-system --dry-run`, then apply with `npx @aquelity/methods@latest --ui-lang en-US sync-all ai-experience-system --yes`. Local increments or other edits still require project-specific snapshot confirmation; `--yes` does not bypass it. Preview one project with `npx @aquelity/methods@latest --ui-lang en-US sync-project ai-experience-system --project "your-project-path" --dry-run`. See the [CLI guide](cli/README.en-US.md#baseline-distribution) for backup and recovery boundaries. Distribution uses each project’s actual content language and its corresponding local baseline.
+For projects onboarded and registered through the CLI, preview distribution with `npx @aquelity/methods@latest --ui-lang en-US sync-all ai-experience-system --dry-run`, then apply with `npx @aquelity/methods@latest --ui-lang en-US sync-all ai-experience-system --yes`. Local increments or other edits still require project-specific snapshot confirmation; `--yes` does not bypass it. Preview one project with `npx @aquelity/methods@latest --ui-lang en-US sync-project ai-experience-system --project "your-project-path" --dry-run`. See the [CLI guide](cli/README.md#baseline-distribution) for backup and recovery boundaries. Distribution uses each project’s actual content language and its corresponding local baseline.
 
 
 <!-- AQUELITY:PROFILE-SCORING:EN-US:START -->

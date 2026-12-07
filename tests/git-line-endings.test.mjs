@@ -12,7 +12,7 @@ const runtimeFiles = [
   'cli/scripts/build-assets.mjs', 'cli/scripts/stage-memory-sources.mjs',
   'cli/scripts/generate-readme.mjs', 'cli/lib/catalog-schema.mjs',
   'cli/catalog/methods.json', 'cli/method-sources',
-  'cli/README.md', 'cli/README.zh-CN.md', 'cli/README.en-US.md',
+  'cli/README.md', 'cli/docs/README.zh-CN.md', 'cli/docs/README.en-US.md',
   'AI经验体系方法论', 'AI-Experience-System-Methodology', 'LICENSE', 'NOTICE.md',
 ];
 

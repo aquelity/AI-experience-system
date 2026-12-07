@@ -42,8 +42,40 @@ test('npm默认README同页包含完整双语，语言入口不依赖相对文�
   assert.ok(text.includes('[English](#english) | [简体中文](#简体中文)'));
   assert.equal(text.split('\n## English\n').length, 2);
   assert.equal(text.split('\n## 简体中文\n').length, 2);
+  assert.ok(text.indexOf('\n## English\n') < text.indexOf('\n## 简体中文\n'), '国际发布默认先展示英文');
   assert.ok(text.includes('### Quick Start') && text.includes('### 语言选择 / Language selection'));
   assert.doesNotMatch(text, /\]\(README(?:\.[\w-]+)?\.md\)/);
-  for (const file of ['README.md', 'README.zh-CN.md', 'README.en-US.md']) assert.doesNotMatch(await read(file), /project-memo-system|项目备忘|\bMemo\b/);
+  for (const file of ['README.md', 'docs/README.zh-CN.md', 'docs/README.en-US.md']) assert.doesNotMatch(await read(file), /project-memo-system|项目备忘|\bMemo\b/);
   assert.deepEqual(await generateReadme(true), { check: true, changed: false });
+});
+
+test('双语快速开始并列展示01和02的正式npx命令与仓库', async () => {
+  for (const [file, lang, quick, next] of [['docs/README.en-US.md', 'en-US', '## Quick Start', '## Language Selection'], ['docs/README.zh-CN.md', 'zh-CN', '## 快速开始', '## 语言选择']]) {
+    const text = await read(file);
+    const start = text.indexOf(quick);
+    const end = text.indexOf(next);
+    assert.ok(start > 0 && end > start, file);
+    const section = text.slice(start, end);
+    for (const id of ['ai-experience-system', 'project-memory-system']) assert.ok(section.includes(`npx @aquelity/methods@latest init ${id} --lang ${lang}`), `${file}: ${id}`);
+    assert.ok(text.slice(0, start).includes('https://github.com/aquelity/AI-experience-system'));
+    assert.ok(text.slice(0, start).includes('https://github.com/aquelity/project-memory-system'));
+    assert.doesNotMatch(section, /node dist\/index\.js/);
+    assert.match(section, /Node\.js 22/);
+  }
+});
+
+test('公开包信息链接到实际CLI目录和已存在的组织入口', async () => {
+  const pkg = JSON.parse(await read('package.json'));
+  assert.equal(pkg.homepage, 'https://aquelity.com/#open-source');
+  assert.equal(pkg.repository.url, 'git+https://github.com/aquelity/AI-experience-system.git');
+  assert.equal(pkg.repository.directory, 'cli');
+  assert.equal(pkg.bugs.url, 'https://github.com/aquelity/AI-experience-system/issues');
+});
+
+test('根目录只保留双语README，防止npm选中单语言源文件', async () => {
+  assert.deepEqual((await readdir(root)).filter(name => /^README(?:\.|$)/i.test(name)), ['README.md']);
+  const pkg = JSON.parse(await read('package.json'));
+  assert.ok(pkg.files.includes('docs/README.en-US.md'));
+  assert.ok(pkg.files.includes('docs/README.zh-CN.md'));
+  assert.ok(!pkg.files.includes('README.en-US.md') && !pkg.files.includes('README.zh-CN.md'));
 });

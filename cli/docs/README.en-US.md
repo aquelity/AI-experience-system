@@ -1,14 +1,43 @@
 # @aquelity/methods
 
-Command-line installer for the Aquelity Human–AI Operating Methods Series.
+Shared command-line installer for the Aquelity Harnessing AI Methodology Series.
 
 [English](https://www.npmjs.com/package/@aquelity/methods#english) | [简体中文](https://www.npmjs.com/package/@aquelity/methods#简体中文)
 
 The CLI provides bilingual interaction, local installation, project onboarding, read-only diagnostics, and shared completion checks. AI Experience System uses a baseline cycle; Project Memory is maintained independently per project, without cross-project merging or redistribution.
 
+## Available Methodologies
+
+| No. | Methodology | What it does | Languages |
+| --- | ----------- | ------------ | --------- |
+| 01 | [AI Experience System](https://github.com/aquelity/AI-experience-system) | Turns verified pitfalls and fixes into reusable experience, with cross-project merging and distribution. | English / 简体中文 |
+| 02 | [Project Memory System](https://github.com/aquelity/project-memory-system) | Keeps current truth and decision evolution distinct so new AI sessions understand what governs now and why. | English / 简体中文 |
+
+Both are available in this published CLI. Each methodology has its own version and can be used independently or alongside the other in one project.
+
 ## Quick Start
 
-Install for the first project:
+Requires **Node.js 22+**, which includes npm. No source checkout, build step, or separate pnpm installation is needed.
+
+Choose a methodology and run its command; the CLI will ask where to save it and which project to onboard.
+
+### 01 · AI Experience System
+
+```bash
+npx @aquelity/methods@latest init ai-experience-system --lang en-US
+```
+
+### 02 · Project Memory System
+
+```bash
+npx @aquelity/methods@latest init project-memory-system --lang en-US
+```
+
+For an ongoing project, installation only adds the template and rules. Use the installed [scenario prompts](https://github.com/aquelity/project-memory-system/blob/main/Project-Memory-System-Methodology/five-scenario-prompts-for-ai.md) to have AI review actual materials and initialize memory. It does not reconstruct project history automatically.
+
+### Explicit paths and additional projects
+
+Example with paths supplied:
 
 ```bash
 npx @aquelity/methods@latest --ui-lang en-US init ai-experience-system --root "./AquelityMethods" --project "./your-project" --lang en-US
@@ -111,14 +140,14 @@ CLI code is Apache-2.0; bundled methodology content remains CC BY 4.0. The npm p
 
 `list` shows bundled methods and languages. `init` and `add-project` accept `ai-experience-system` or `project-memory-system`; omitting the ID still defaults to experience. Multiple methodologies may coexist in one project, with independent language/version records and a shared completion-check region.
 
-Use Project Memory from the built source directory:
+Use Project Memory directly from the published CLI:
 
 ```bash
-node dist/index.js list
-node dist/index.js --ui-lang en-US init project-memory-system
-node dist/index.js --ui-lang en-US add-project project-memory-system
-node dist/index.js --ui-lang en-US status --method project-memory-system
-node dist/index.js --ui-lang en-US doctor --method project-memory-system
+npx @aquelity/methods@latest --ui-lang en-US list
+npx @aquelity/methods@latest init project-memory-system --lang en-US
+npx @aquelity/methods@latest add-project project-memory-system --lang en-US
+npx @aquelity/methods@latest --ui-lang en-US status --method project-memory-system
+npx @aquelity/methods@latest --ui-lang en-US doctor --method project-memory-system
 ```
 
 Memory installs three Markdown files (index, current truth, history) and a hidden installation record. Repeat onboarding preserves memory and its version; no template-replacement option is offered. Unknown or incomplete existing directories cause a stop. Do not delete valuable memory to make installation proceed; manual onboarding remains available under the methodology instructions.

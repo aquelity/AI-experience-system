@@ -2,14 +2,42 @@
 
 [English](https://www.npmjs.com/package/@aquelity/methods#english) | [简体中文](https://www.npmjs.com/package/@aquelity/methods#简体中文)
 
-Aquelity Human–AI Operating Methods Series 的命令行安装器。
+Aquelity AI 驾驭方法论系列的共享命令行安装器。
 
 提供双语交互、本地安装、项目接入、只读诊断和统一任务自检区。AI 经验体系采用基线循环；项目记忆按项目独立维护，不使用经验合并或再次分发。
 
-当前版本提供：
+## 已支持的方法论
+
+| 编号 | 方法论 | 用途 | 语言 |
+| ---- | ------ | ---- | ---- |
+| 01 | [AI 经验体系](https://github.com/aquelity/AI-experience-system) | 将验证过的避坑和解决方法沉淀为经验，支持跨项目合并与分发。 | 简体中文 / English |
+| 02 | [项目记忆体系](https://github.com/aquelity/project-memory-system) | 分开维护当前真相与决策演进，让新接手的 AI 知道现在以什么为准，也理解为什么。 | 简体中文 / English |
+
+这两套方法论均已包含在正式 CLI 中，版本分别维护；可以独立使用，也可以在同一项目配合使用。
+
+## 快速开始
+
+需要 **Node.js 22 或更高版本**（自带 npm），无需下载源码、构建或另外安装 pnpm。
+
+选择一套方法论执行，随后按提示选择方法论保存目录和目标项目目录。
+
+### 01 · AI 经验体系
 
 ```bash
-npx @aquelity/methods@latest init ai-experience-system
+npx @aquelity/methods@latest init ai-experience-system --lang zh-CN
+```
+
+### 02 · 项目记忆体系
+
+```bash
+npx @aquelity/methods@latest init project-memory-system --lang zh-CN
+```
+
+已有项目安装后只完成模板与规则接入；还需使用配套[场景提示词](https://github.com/aquelity/project-memory-system/blob/main/项目记忆体系方法论/五大场景提示词_AI用.md)，让 AI 基于实际材料初始化记忆，不会自动恢复项目历史。
+
+### 其他常用命令
+
+```bash
 npx @aquelity/methods@latest add-project ai-experience-system
 npx @aquelity/methods@latest status
 npx @aquelity/methods@latest sync-project ai-experience-system --project "./your-project" --dry-run
@@ -50,26 +78,6 @@ npx @aquelity/methods@latest --ui-lang en-US init ai-experience-system --root ".
 
 The first language prompt is bilingual. Content languages depend on the selected methodology; use `list` to inspect availability. For unattended onboarding, supply an available `--lang` and `--yes`. `--ui-lang en-US` selects an English interface only; it does not change the content language. One project uses one content language per methodology; regular commands do not migrate it.
 
-## 本地开发
-
-```bash
-pnpm install --frozen-lockfile
-pnpm build
-pnpm test
-pnpm pack --pack-destination ./package-artifacts
-```
-
-也可从本地构建结果直接执行：
-
-```bash
-node dist/index.js --help
-node dist/index.js init ai-experience-system --root "./local-methods" --project "./your-project" --lang zh-CN --yes
-node dist/index.js add-project ai-experience-system --project "./another-project" --lang zh-CN --yes
-node dist/index.js status
-```
-
-`assets/` 为构建产物，不允许人工维护。构建和运行共用 `catalog/methods.json` 中的资源布局；`pnpm build:assets` 校验并复制其中启用的正式方法论包，禁用的草稿不进入发布载荷。文件身份、必需文件和版本正文使用同一校验器。
-
 ## 安全边界
 
 - 经验体系支持镜像模式的安装、接入、只读状态及基线分发；项目记忆支持独立安装、接入与只读诊断，不支持跨项目合并或基线替换。均不支持共享基线模式或自动语义合并。
@@ -94,18 +102,18 @@ node dist/index.js status
 
 先用合并提示词让 AI 筛选项目增量、分配正式编号，同步总索引与现有 `method.json` 的基线版本，并保存 JSON 报告，再由你审核实际变化。合并不自动授权清空来源项目增量；仅在单独确认后处理已完成的条目，部分纳入、待处理及合并后新增的内容不得顺带删除。随后预览并确认分发；来源项目有增量不等于必须先清空，CLI 会要求对应项目的快照确认。基线库母本自身的待处理增量则须先完成处理，才能作为分发源。CLI **不判断经验在语义上是否已经合并**，也不会把 npm 内置模板替代你的本地母本。
 
-从本地构建目录执行：
+预览并分发：
 
 ```bash
-node dist/index.js sync-all ai-experience-system --dry-run
-node dist/index.js sync-all ai-experience-system --yes
+npx @aquelity/methods@latest sync-all ai-experience-system --dry-run
+npx @aquelity/methods@latest sync-all ai-experience-system --yes
 ```
 
 只分发一个已登记项目：
 
 ```bash
-node dist/index.js sync-project ai-experience-system --project "./your-project" --dry-run
-node dist/index.js sync-project ai-experience-system --project "./your-project" --yes
+npx @aquelity/methods@latest sync-project ai-experience-system --project "./your-project" --dry-run
+npx @aquelity/methods@latest sync-project ai-experience-system --project "./your-project" --yes
 ```
 
 - `--dry-run` 不写项目、配置、锁、暂存或备份。预览输出来源、版本、目标、增量、拟用备份位置和风险。
@@ -137,19 +145,41 @@ node dist/index.js sync-project ai-experience-system --project "./your-project" 
 
 `list` 列出方法论及语言。`init` 和 `add-project` 可指定 `ai-experience-system`、`project-memory-system`；省略 ID 仍默认经验体系。同一项目可接入多种方法论，各自记录语言和版本，共用一个自检区。
 
-从源码构建目录使用项目记忆：
+直接使用已发布的项目记忆命令：
 
 ```bash
-node dist/index.js list
-node dist/index.js init project-memory-system
-node dist/index.js add-project project-memory-system
-node dist/index.js status --method project-memory-system
-node dist/index.js doctor --method project-memory-system
+npx @aquelity/methods@latest list
+npx @aquelity/methods@latest init project-memory-system --lang zh-CN
+npx @aquelity/methods@latest add-project project-memory-system --lang zh-CN
+npx @aquelity/methods@latest status --method project-memory-system
+npx @aquelity/methods@latest doctor --method project-memory-system
 ```
 
 项目记忆只复制索引、当前真相和决策历史三份 Markdown，并保存隐藏安装记录。重复接入保留记忆和原版本，不提供模板覆盖选项。同名目录来源未知或内容不完整时停止；不要删除自己的记忆来“修复”安装，手动接入仍按方法论说明操作。
 
 进行中的项目在安装后将摘要给出的初始化提示词交给 AI；CLI 不生成项目事实。新项目逐步积累实际决策，不补造历史。`doctor` 是 `status` 的只读诊断别名，不自动修复或证明 AI 已初始化。`sync-project`、`sync-all` 对项目记忆明确拒绝。
+
+## 本地开发
+
+仅维护者需要以下构建流程；普通用户直接使用上面的 npx 命令。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm pack --pack-destination ./package-artifacts
+```
+
+也可从本地构建结果直接执行：
+
+```bash
+node dist/index.js --help
+node dist/index.js init ai-experience-system --root "./local-methods" --project "./your-project" --lang zh-CN --yes
+node dist/index.js add-project ai-experience-system --project "./another-project" --lang zh-CN --yes
+node dist/index.js status
+```
+
+`assets/` 为构建产物，不允许人工维护。构建和运行共用 `catalog/methods.json` 中的资源布局；`pnpm build:assets` 校验并复制其中启用的正式方法论包，禁用的草稿不进入发布载荷。文件身份、必需文件和版本正文使用同一校验器。
 
 项目记忆内容在独立方法论仓库维护，修改后显式刷新快照：
 

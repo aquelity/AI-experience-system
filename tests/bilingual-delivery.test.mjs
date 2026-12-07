@@ -149,7 +149,7 @@ test('current public delivery documents no longer claim English is an unavailabl
 });
 
 test('local Markdown links in public readmes and language packages resolve', async () => {
-  const files = ['README.md', 'README.zh-CN.md', 'cli/README.md', 'cli/README.en-US.md'].map(file => path.join(root, file));
+  const files = ['README.md', 'README.zh-CN.md', 'cli/README.md', 'cli/docs/README.en-US.md', 'cli/docs/README.zh-CN.md'].map(file => path.join(root, file));
   for (const d of enabledMethods) {
     for (const file of await filesUnder(sourceRoot(d))) if (file.endsWith('.md')) files.push(path.join(sourceRoot(d), file));
   }
@@ -190,7 +190,7 @@ test('首发说明的保存目录、分发命令及增量保护保持双语一�
     assert.match(text, /npx @aquelity\/methods@latest(?: --ui-lang en-US)? sync-all/);
   }
   const cliZh = await read('cli/README.md');
-  const cliEn = await read('cli/README.en-US.md');
+  const cliEn = await read('cli/docs/README.en-US.md');
   assert.doesNotMatch(cliZh, /版本更新并清空源增量区/);
   for (const token of ['不自动授权清空', '单独确认', '部分纳入', '待处理', '合并后新增', '基线库母本自身']) assert.ok(cliZh.includes(token), token);
   for (const token of ['does not authorize clearing', 'separate explicit decision', 'partially incorporated', 'deferred', 'newly added', 'baseline library itself']) assert.ok(cliEn.includes(token), token);

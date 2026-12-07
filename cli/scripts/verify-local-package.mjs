@@ -22,14 +22,15 @@ async function compareBuild(relative) {
     for (const name of names) await compareBuild(path.join(relative, name));
   } else assert.deepEqual(await readFile(path.join(installedPackage, relative)), await readFile(file), `已安装包与当前构建不一致：${relative}`);
 }
-for (const relative of ['dist', 'assets', 'lib/catalog-schema.mjs', 'README.md', 'README.en-US.md', 'README.zh-CN.md', 'LICENSE']) await compareBuild(relative);
+for (const relative of ['dist', 'assets', 'lib/catalog-schema.mjs', 'README.md', 'docs/README.en-US.md', 'docs/README.zh-CN.md', 'LICENSE']) await compareBuild(relative);
 const listing = spawnSync('tar', ['-tf', tarball], { encoding: 'utf8' });
 assert.equal(listing.status, 0, listing.stderr);
 const files = listing.stdout.trim().split(/\r?\n/);
 assert.ok(files.includes('package/dist/index.js'));
 assert.ok(files.includes('package/assets/methods/LICENSE'));
 assert.ok(files.includes('package/assets/methods/NOTICE.md'));
-assert.ok(files.every(file => /^(package\/)(dist\/|assets\/|lib\/catalog-schema\.mjs$|README(?:\.(?:en-US|zh-CN))?\.md$|LICENSE$|package\.json$)/u.test(file)), '包含未允许的打包内容');
+assert.ok(files.every(file => /^(package\/)(dist\/|assets\/|lib\/catalog-schema\.mjs$|README\.md$|docs\/README\.(?:en-US|zh-CN)\.md$|LICENSE$|package\.json$)/u.test(file)), '包含未允许的打包内容');
+assert.deepEqual(files.filter(file => /^package\/README/i.test(file)), ['package/README.md'], 'npm根目录只能有一个README候选');
 assert.ok(!files.some(file => /03_|memo-sources|project-memo-system/u.test(file)), '未发布方法论不得进入正式包');
 assert.ok(files.includes('package/assets/methods/catalog.json'));
 assert.ok(files.includes('package/lib/catalog-schema.mjs'));

@@ -1,7 +1,16 @@
 {
   "name": "@aquelity/methods",
-  "version": "0.1.10",
-  "description": "CLI for installing and managing Aquelity Human–AI Operating Methods",
+  "version": "0.1.12",
+  "description": "Shared CLI for Aquelity's Harnessing AI Methodology Series",
+  "homepage": "https://aquelity.com/#open-source",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aquelity/AI-experience-system.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/aquelity/AI-experience-system/issues"
+  },
   "type": "module",
   "bin": {
     "aquelity": "dist/index.js"
@@ -11,8 +20,8 @@
     "assets",
     "lib/catalog-schema.mjs",
     "README.md",
-    "README.en-US.md",
-    "README.zh-CN.md",
+    "docs/README.en-US.md",
+    "docs/README.zh-CN.md",
     "LICENSE"
   ],
   "scripts": {
