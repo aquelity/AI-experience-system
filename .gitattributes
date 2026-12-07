@@ -1,0 +1,15 @@
+# Keep generated text deterministic on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Snapshots are verified byte-for-byte against snapshot.json.
+# Preserve their original bytes rather than normalizing before hashing.
+/cli/method-sources/** -text
+
+# Binary and opaque delivery assets must not undergo newline conversion.
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.webp -text
+*.ico -text
+*.aqf -text
