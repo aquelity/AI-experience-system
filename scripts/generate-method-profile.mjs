@@ -11,10 +11,10 @@ export const AXES = [
   ['projectGenerality', '项目通用性'],
   ['activationEase', '启用轻量度'],
   ['maintenanceEase', '运维轻量度'],
-  ['outputLongevity', '产物长效性']
+  ['outputLongevity', '成果作用域']
 ];
 const CONSUMERS = { 'ai-first': 'AI 主用', 'human-first': '人主用', 'human-and-ai': '人机共同' };
-const AUTHORITIES = { 'human-led': '人主导', hybrid: '人机共同决策', 'ai-led-bounded': 'AI 边界内决策' };
+const AUTHORITIES = { 'human-led': '人主导', hybrid: '人机协同', 'ai-led-bounded': 'AI 主导' };
 export const START = '<!-- AQUELITY:METHOD-PROFILE:ZH-CN:START -->';
 export const END = '<!-- AQUELITY:METHOD-PROFILE:ZH-CN:END -->';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -76,7 +76,7 @@ export function renderSvg(profile, language = 'zh-CN') {
 
 function renderChineseDetails(profile) {
   const rows = AXES.map(([key, label]) => `<tr><td>${label}</td><td>${profile.radar[key]}</td><td>${escapeHtml(profile.rationale[key])}</td></tr>`).join('\n');
-  return `<p>主要使用对象：${escapeHtml(CONSUMERS[profile.primaryConsumer])}；关键决策：${escapeHtml(AUTHORITIES[profile.decisionAuthority])}；维护投入比（估计）：人 ${profile.maintenanceEffortSplit.human}% / AI ${profile.maintenanceEffortSplit.ai}%。</p>
+  return `<p>主要使用对象：${escapeHtml(CONSUMERS[profile.primaryConsumer])}；主要决策方：${escapeHtml(AUTHORITIES[profile.decisionAuthority])}；维护投入比（估计）：人 ${profile.maintenanceEffortSplit.human}% / AI ${profile.maintenanceEffortSplit.ai}%。</p>
 <p>适用范围：${profile.applicableScenarios.map(escapeHtml).join('、')}；体系特征：${profile.systemCharacteristics.map(escapeHtml).join('、')}。</p>
 <table>
 <thead><tr><th>维度</th><th>等级</th><th>评估依据</th></tr></thead>
@@ -91,7 +91,7 @@ ${rows}
 function renderEnglishDetails(profile) {
   const p = localizeProfile(profile);
   const rows = ENGLISH.axes.map(([key, label]) => `<tr><td>${label}</td><td>${p.radar[key]}</td><td>${escapeHtml(p.rationale[key])}</td></tr>`).join('\n');
-  return `<p>Primary user: ${escapeHtml(ENGLISH.consumers[p.primaryConsumer])}; key decisions: ${escapeHtml(ENGLISH.authorities[p.decisionAuthority])}; estimated maintenance effort: human ${p.maintenanceEffortSplit.human}% / AI ${p.maintenanceEffortSplit.ai}%.</p>
+  return `<p>Primary user: ${escapeHtml(ENGLISH.consumers[p.primaryConsumer])}; primary decision-maker: ${escapeHtml(ENGLISH.authorities[p.decisionAuthority])}; estimated maintenance effort: human ${p.maintenanceEffortSplit.human}% / AI ${p.maintenanceEffortSplit.ai}%.</p>
 <p>Scope: ${p.applicableScenarios.map(escapeHtml).join(', ')}. Characteristics: ${p.systemCharacteristics.map(escapeHtml).join(', ')}.</p>
 <table>
 <thead><tr><th>Dimension</th><th>Level</th><th>Rationale</th></tr></thead>
@@ -104,7 +104,7 @@ ${rows}
 }
 
 export function renderReadmeBlock(profile) {
-  return `${START}\n<p align="center"><img src="assets/method-profile-v2.zh-CN.svg" width="840" alt="${escapeHtml(profile.title)}方法论画像：${escapeHtml(CONSUMERS[profile.primaryConsumer])}，关键决策${escapeHtml(AUTHORITIES[profile.decisionAuthority])}，维护分工为估计。"></p>\n\n画像描述当前镜像模式的运行特征；[查看画像说明与评分标准](#方法论画像与评分标准)。\n${END}`;
+  return `${START}\n<p align="center"><img src="assets/method-profile-v2.zh-CN.svg" width="840" alt="${escapeHtml(profile.title)}方法论画像：${escapeHtml(CONSUMERS[profile.primaryConsumer])}，主要决策方为${escapeHtml(AUTHORITIES[profile.decisionAuthority])}，维护分工为估计。"></p>\n\n画像描述当前镜像模式的运行特征；[查看画像说明与评分标准](#方法论画像与评分标准)。\n${END}`;
 }
 
 export function renderProfileDetails(profile, language = 'zh-CN') {
@@ -112,7 +112,7 @@ export function renderProfileDetails(profile, language = 'zh-CN') {
 }
 
 export function renderEnglishReadmeBlock(profile) {
-  return `${START.replace('ZH-CN', 'EN-US')}\n<p align="center"><img src="assets/method-profile.en-US.svg" width="840" alt="${escapeHtml(ENGLISH.title)} method profile: ${escapeHtml(ENGLISH.consumers[profile.primaryConsumer])}, ${escapeHtml(ENGLISH.authorities[profile.decisionAuthority])} decisions; maintenance effort split is an estimate."></p>\n\nThis profile describes the current project mirror mode; [view profile details and scoring standards](#method-profile-and-scoring-standards).\n${END.replace('ZH-CN', 'EN-US')}`;
+  return `${START.replace('ZH-CN', 'EN-US')}\n<p align="center"><img src="assets/method-profile.en-US.svg" width="840" alt="${escapeHtml(ENGLISH.title)} method profile: ${escapeHtml(ENGLISH.consumers[profile.primaryConsumer])}; primary decision-maker: ${escapeHtml(ENGLISH.authorities[profile.decisionAuthority])}; maintenance effort split is an estimate."></p>\n\nThis profile describes the current project mirror mode; [view profile details and scoring standards](#method-profile-and-scoring-standards).\n${END.replace('ZH-CN', 'EN-US')}`;
 }
 
 export function replaceManagedBlock(readme, block, language = 'zh-CN') {

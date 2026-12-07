@@ -12,10 +12,11 @@ import type {
 } from './types.js';
 import { configFile, registerProject, saveConfig } from './config.js';
 import { assertNoLinks, atomicWrite, fingerprint, payloadFingerprint, overlaps, readMethodRoot, validateConfig, withLock } from './safety.js';
-import { descriptorFor, methodsAssets, type MethodDescriptor } from './catalog.js';
+import { descriptorFor, isProjectLocal, methodsAssets, type MethodDescriptor } from './catalog.js';
 import { assertLanguage, projectBinding } from './binding.js';
 import { msg, parseLanguage, type Language } from './i18n.js';
 import { composeAgentRules } from './agent-rules.js';
+import { projectPayloadFiles } from '../lib/catalog-schema.mjs';
 
 export async function readBundledManifest(language: Language = 'zh-CN', descriptor?: MethodDescriptor): Promise<MethodManifest> {
   const d = descriptor ?? await descriptorFor(language, true);
@@ -39,7 +40,7 @@ export async function ensureLocalCenter(
     await assertNoLinks(methodRoot);
     if (await fs.pathExists(methodRoot)) {
       const installed = await readMethodRoot(methodRoot, descriptor);
-      if (installed.methodologyVersion !== manifest.methodologyVersion || installed.baselineVersion !== manifest.baselineVersion) console.log(msg('保留本地基线库，以本地实际版本为准；未自动升级或覆盖。', 'Keeping the local baseline library and its actual versions; no automatic upgrade or overwrite.'));
+      if (installed.methodologyVersion !== manifest.methodologyVersion || installed.baselineVersion !== manifest.baselineVersion) console.log(msg('保留本地方法论包，以本地实际版本为准；未自动升级或覆盖。', 'Keeping the local methodology package and its actual versions; no automatic upgrade or overwrite.'));
       const nextConfig: UserConfig = { ...config, aquelityRoot };
       await saveCenterConfig(nextConfig, config, methodRoot);
       return { config: nextConfig, methodRoot, manifest: installed };
@@ -65,7 +66,7 @@ export async function ensureLocalCenter(
     await assertNoLinks(existingMethodRoot);
     if (await fs.pathExists(existingMethodRoot)) {
       const installed = await readMethodRoot(existingMethodRoot, descriptor);
-      if (installed.methodologyVersion !== manifest.methodologyVersion || installed.baselineVersion !== manifest.baselineVersion) console.log(msg('保留本地基线库，以本地实际版本为准；未自动升级或覆盖。', 'Keeping the local baseline library and its actual versions; no automatic upgrade or overwrite.'));
+      if (installed.methodologyVersion !== manifest.methodologyVersion || installed.baselineVersion !== manifest.baselineVersion) console.log(msg('保留本地方法论包，以本地实际版本为准；未自动升级或覆盖。', 'Keeping the local methodology package and its actual versions; no automatic upgrade or overwrite.'));
       return { config, methodRoot: existingMethodRoot, manifest: installed };
     }
 
@@ -117,7 +118,7 @@ async function installCenter(methodRoot: string, descriptor: MethodDescriptor): 
     const staging = `${methodRoot}.staging-${randomUUID()}`;
     try {
       await fs.copy(bundledMethodRoot, staging, { overwrite: false, errorOnExist: true });
-      for (const file of ['LICENSE', 'NOTICE.md']) await fs.copy(path.join(path.dirname(bundledMethodRoot), file), path.join(staging, file));
+      for (const file of ['LICENSE', 'NOTICE.md']) await fs.copy(path.join(bundledMethodRoot, file), path.join(staging, file));
       await readMethodRoot(staging, descriptor);
       await fs.rename(staging, methodRoot);
     } finally { await fs.remove(staging); }
@@ -164,7 +165,7 @@ export async function attachProject(
   options: AttachProjectOptions = {}
 ): Promise<{ config: UserConfig; result: ProjectInstallResult }> {
   validateConfig(config);
-  const descriptor = options.descriptor ?? await descriptorFor(parseLanguage(manifest.language), true);
+  const descriptor = options.descriptor ?? await descriptorFor(parseLanguage(manifest.language), true, undefined, manifest.methodId);
   if (!descriptor.enabled) throw new Error('LANGUAGE_UNAVAILABLE');
   manifest = await readMethodRoot(methodRoot, descriptor);
   if (options.yes && !options.projectPath) throw new Error(msg('非交互项目接入必须提供 --project。', 'Non-interactive project setup requires --project.'));
@@ -180,7 +181,7 @@ export async function attachProject(
   await assertNoLinks(projectRoot);
   if (overlaps(projectRoot, methodRoot) || overlaps(projectRoot, methodsAssets)) throw new Error(msg('项目与方法论源不能相同或相互嵌套。', 'The project and methodology source must not overlap.'));
 
-  const binding = await projectBinding(projectRoot);
+  const binding = await projectBinding(projectRoot, undefined, manifest.methodId);
   assertLanguage(binding, descriptor.language);
 
   const sourcePayload = path.join(methodRoot, manifest.projectPayloadDirectory);
@@ -192,8 +193,17 @@ export async function attachProject(
   let actualManifest = manifest;
 
   if (await fs.pathExists(targetPayload)) {
-    if (!(await fs.stat(targetPayload)).isDirectory()) throw new Error(msg('同名经验载荷不是目录，未覆盖。', 'The existing payload path is not a directory; it was not overwritten.'));
-    if (binding) {
+    if (!(await fs.stat(targetPayload)).isDirectory()) throw new Error(msg('同名体系路径不是目录，未覆盖。', 'The existing payload path is not a directory; it was not overwritten.'));
+    if (binding && isProjectLocal(descriptor)) {
+      // 项目独立体系永不通过重新安装替换；原版本与内容保留。
+      actualManifest = { ...manifest, ...binding.record };
+      for (const name of projectPayloadFiles(descriptor)) {
+        const file = path.join(targetPayload, name);
+        await assertNoLinks(file);
+        const stat = await fs.stat(file);
+        if (!stat.isFile() || !stat.size || (name !== descriptor.files.personal && !(await fs.readFile(file, 'utf8')).trim())) throw new Error('PROJECT_LOCAL_INCOMPLETE');
+      }
+    } else if (binding) {
       const choice = options.yes ? 'keep' : await select({
         message: msg('该项目已接入 AI 经验体系，请选择处理方式：', 'This project already uses AI Experience System. Choose an action:'),
         choices: [
@@ -215,12 +225,14 @@ export async function attachProject(
   const nextConfig = { ...registerProject(config, manifest.methodId, projectRoot), uiLanguage: descriptor.language };
   await commitProject({ config, nextConfig, projectRoot, sourcePayload, targetPayload, manifest, replace, agents, descriptor,
     verifySource: async () => {
-      const current = await projectBinding(projectRoot);
+      const current = await projectBinding(projectRoot, undefined, manifest.methodId);
       assertLanguage(current, descriptor.language);
       if (JSON.stringify(current?.record) !== JSON.stringify(binding?.record)) throw new Error(msg('预检后项目安装记录发生变化，停止安装。', 'The project installation record changed after preflight; installation stopped.'));
     }
   });
-  if (!replace) console.log(msg('已保留现有项目经验与版本，仅维护规则和项目登记。', 'Kept existing project experiences and versions; only rules and project registration were maintained.'));
+  if (!replace) console.log(isProjectLocal(descriptor)
+    ? msg('已保留现有项目内容与接入版本，仅维护规则和项目登记。', 'Kept existing project contents and onboarding versions; only rules and project registration were maintained.')
+    : msg('已保留现有项目经验与版本，仅维护规则和项目登记。', 'Kept existing project experiences and versions; only rules and project registration were maintained.'));
 
   return {
     config: nextConfig,
@@ -241,6 +253,7 @@ export async function commitProject(options: {
   descriptor?: MethodDescriptor;
 }): Promise<void> {
   const { config, nextConfig, projectRoot, sourcePayload, targetPayload, manifest, replace, agents } = options;
+  if (manifest.workflow === 'project-local' && replace && await fs.pathExists(targetPayload)) throw new Error('MEMORY_REPLACEMENT_FORBIDDEN');
   const beforePayload = options.expectedTarget ?? await fingerprint(targetPayload);
   const beforeAgents = agents ? await fingerprint(agents.path) : undefined;
   const sourceHash = await fingerprint(sourcePayload);
@@ -263,8 +276,10 @@ export async function commitProject(options: {
         if (JSON.stringify(currentManifest) !== JSON.stringify(manifest)) throw new Error(msg('复制期间源 manifest 发生变化，停止安装。', 'The source manifest changed during copying; installation stopped.'));
         await fs.writeJson(path.join(stage, '.aquelity-method.json'), {
           schemaVersion: 1, methodId: manifest.methodId, methodologyVersion: manifest.methodologyVersion,
-          baselineVersion: manifest.baselineVersion, language: manifest.language,
-          baselineFingerprint: await payloadFingerprint(stage)
+          language: manifest.language,
+          ...(manifest.workflow === 'project-local' ? { workflow: manifest.workflow } : {
+            baselineVersion: manifest.baselineVersion, baselineFingerprint: await payloadFingerprint(stage)
+          })
         }, { spaces: 2 });
         committedHash = await fingerprint(stage);
       }
@@ -309,7 +324,7 @@ export async function commitProject(options: {
 }
 
 export async function printInstallSummary(methodRoot: string, result: ProjectInstallResult): Promise<void> {
-  const descriptor = await descriptorFor(parseLanguage(result.manifest.language));
+  const descriptor = await descriptorFor(parseLanguage(result.manifest.language), false, undefined, result.manifest.methodId);
   const actionLabel: Record<AgentsAction, string> = {
     created: msg('已创建并复制完整规则', 'Created the file with the complete managed rules'),
     appended: msg('已保留原内容，并追加 Aquelity 托管规则块', 'Preserved existing content and appended the Aquelity managed block'),
@@ -320,10 +335,10 @@ export async function printInstallSummary(methodRoot: string, result: ProjectIns
   console.log(`\n${msg('安装完成', 'Installation complete')}\n────────────────────────────────`);
   console.log(`${msg('方法论', 'Methodology')}：${result.manifest.displayName}`);
   console.log(`${msg('方法论版本', 'Methodology version')}：${result.manifest.methodologyVersion}`);
-  console.log(`${msg('经验基线版本', 'Experience baseline version')}：${result.manifest.baselineVersion}`);
+  if (!isProjectLocal(descriptor)) console.log(`${msg('经验基线版本', 'Experience baseline version')}：${result.manifest.baselineVersion}`);
   console.log(`\n${msg('本地方法论包', 'Local methodology package')}：\n${methodRoot}`);
   console.log(`\n${msg('项目根目录', 'Project root')}：\n${result.projectRoot}`);
-  console.log(`\n${msg('经验体系位置', 'Experience system location')}：\n${result.payloadPath}`);
+  console.log(`\n${isProjectLocal(descriptor) ? msg('项目体系位置', 'Project system location') : msg('经验体系位置', 'Experience system location')}：\n${result.payloadPath}`);
   console.log(`\nAGENTS.md：\n${result.agentsPath}`);
   console.log(`${msg('处理结果', 'Result')}：${actionLabel[result.agentsAction]}`);
   console.log(`\n${msg('Agent 适配提示', 'Agent setup reminder')}：`);

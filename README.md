@@ -1,4 +1,6 @@
-<h1 align="center">AI Experience System</h1>
+<p align="center"><img src="assets/series/banner.en-US.png" width="960" alt="Aquelity · Harnessing AI · Methodology Series"></p>
+
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-title.en-US.dark.svg"><img src="assets/project-title.en-US.svg" width="720" alt="AI Experience System"></picture></h1>
 
 <p align="center">
   <a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a>
@@ -11,17 +13,17 @@
   <img alt="Methodology License CC BY 4.0" src="https://img.shields.io/badge/Methodology%20License-CC%20BY%204.0-2563EB">
   <img alt="CLI License Apache 2.0" src="https://img.shields.io/badge/CLI%20License-Apache--2.0-0F766E">
   <img alt="Languages zh-CN and en-US" src="https://img.shields.io/badge/Languages-ZH--CN%20%7C%20EN--US-16A34A">
-  <img alt="Human-AI Operating Methods" src="https://img.shields.io/badge/Human--AI-Operating%20Methods-EA580C">
+  <img alt="Aquelity Harnessing AI Methodology Series" src="https://img.shields.io/badge/Series-Harnessing%20AI-EA580C">
 </p>
 
-<p align="center">Aquelity Human–AI Operating Methods Series · Methodology 01</p>
+<p align="center">Aquelity Harnessing AI Methodology Series · Methodology 01</p>
 
 <p align="center">By Brooks, founder of <a href="https://aquelity.com">Aquelity</a>.</p>
 
 <p align="center"><strong>Methods for humans to operate, govern, and grow with AI.</strong></p>
 
 <!-- AQUELITY:METHOD-PROFILE:EN-US:START -->
-<p align="center"><img src="assets/method-profile.en-US.svg" width="840" alt="AI Experience System method profile: AI-first, Human-led decisions; maintenance effort split is an estimate."></p>
+<p align="center"><img src="assets/method-profile.en-US.svg" width="840" alt="AI Experience System method profile: AI-first; primary decision-maker: AI-led; maintenance effort split is an estimate."></p>
 
 This profile describes the current project mirror mode; [view profile details and scoring standards](#method-profile-and-scoring-standards).
 <!-- AQUELITY:METHOD-PROFILE:EN-US:END -->
@@ -34,18 +36,18 @@ This profile describes the current project mirror mode; [view profile details an
 >
 > AI Experience System is built for this problem: it turns the experience repeatedly verified in real AI work into long-term assets that AI can read, route, merge, and reuse.
 
+
 ## Table of Contents
 
 - [3-Minute Start](#3-minute-start)
 - [What Does an Experience Entry Look Like?](#what-does-an-experience-entry-look-like)
+- [Who Is This For](#who-is-this-for)
 - [Why You Need Your Own AI Experience System](#why-you-need-your-own-ai-experience-system)
 - [How It Differs from AGENTS, Skills, and Automatic Memory](#how-it-differs-from-agents-skills-and-automatic-memory)
-- [Method Profile and Scoring Standards](#method-profile-and-scoring-standards)
 - [Highlights](#highlights)
 - [Installation Options](#installation-options)
 - [How to Use](#how-to-use)
-- [Directory Structure](#directory-structure)
-- [Who Is This For](#who-is-this-for)
+- [Method Profile and Scoring Standards](#method-profile-and-scoring-standards)
 - [Feedback and Contributions](#feedback-and-contributions)
 - [License](#license)
 - [About Aquelity](#about-aquelity)
@@ -59,6 +61,7 @@ The first version of this repository uses AI-assisted development and engineerin
 This repository provides the methodology and a starter experience template, not a hosted personal experience library. Users maintain their own accumulated experience and baseline versions after onboarding.
 
 **The current version uses project mirror mode** for both local work and projects used across devices or remote workspaces. Shared baseline mode is planned for a future iteration. See [Why the Initial Release Uses Project Mirrors](#why-the-initial-release-uses-project-mirrors).
+
 
 ## 3-Minute Start
 
@@ -80,6 +83,7 @@ For manual setup:
 2. Copy the `ai-experience-system` folder inside that package into your project root—not the outer package folder.
 3. Merge the rules from the package's `AGENTS.md` into your Agent rules entry point. Do not overwrite existing project rules.
 4. A new project is ready. For an existing project, send the prompt in `initialization-prompt-for-ai.md` to AI for an initial intake from existing context.
+
 
 ## What Does an Experience Entry Look Like?
 
@@ -129,6 +133,25 @@ Reducing it to “reinstall dependencies” would lose essential guidance. AI mu
 
 **Pitfall entries warn before action; short entries resolve clear symptoms; specialized entries guide complex workflows.** AI is not expected to reread them all on every task—the master index routes it to the relevant entry.
 
+
+## Who Is This For
+
+Suitable for:
+
+- individuals who use AI long-term for development, design, documentation, or product work;
+- users of agent tools such as Codex, Workbuddy, Qoder, TRAE, Antigravity, Cursor, Kilo Code, Roo Code, Cline, and Claude Code;
+- people maintaining multiple projects who want experience to be reusable across projects;
+- people switching between local work, remote workspaces, or different devices;
+- people who want to turn AI workflows from one-off conversations into long-term assets.
+
+Not suitable for:
+
+- one-off temporary tasks;
+- users who do not want to maintain any rules or documents;
+- projects that are very small and will not be iterated long-term;
+- users who want something plug-and-play but do not want to capture their own experience.
+
+
 ## Why You Need Your Own AI Experience System
 
 For many AI users, the core problem is not that the AI is not smart enough. The real problem is that **AI often has to search again, judge again, and try again when it encounters a similar problem**. A tool issue, command behavior, environment constraint, framework pitfall, or platform exception may have already appeared and been solved in your project, but the next AI session can still get stuck, misjudge the cause, and take a long detour.
@@ -149,6 +172,7 @@ AI Experience System is designed to:
 
 It is not a generic knowledge base or a large prompt collection. It is a methodology for continuously building your own AI workflow assets.
 
+
 ## How It Differs from AGENTS, Skills, and Automatic Memory
 
 | Approach | What it mainly solves | Limitation | How AI Experience System is different |
@@ -160,100 +184,6 @@ It is not a generic knowledge base or a large prompt collection. It is a methodo
 
 ![AI Experience System workflow](assets/ai-experience-system-workflow.en-US.svg)
 
-<!-- AQUELITY:PROFILE-SCORING:EN-US:START -->
-## Method Profile and Scoring Standards
-
-The profile at the top describes how the method operates; it is not a certification or ranking. All five dimensions use integer levels from 1 to 5, with a fixed axis order and scale. Higher is not always better, and no overall score is calculated.
-
-Current levels are assessed for project mirror mode only. Planned shared baselines, automatic partitioning, and MCP capabilities are not counted. The human/AI maintenance split is a separate estimate—not measured hours, value contribution, or decision authority.
-
-### Current Profile and Rationale
-
-<p>Primary user: AI-first; key decisions: Human-led; estimated maintenance effort: human 10% / AI 90%.</p>
-<p>Scope: Cross-domain, Individual, Multi-project. Characteristics: File-based, Continuous accumulation, Cross-project reuse.</p>
-<table>
-<thead><tr><th>Dimension</th><th>Level</th><th>Rationale</th></tr></thead>
-<tbody>
-<tr><td>Automation</td><td>4</td><td>AI handles most routine retrieval, application, and incremental capture; people still initiate and review merging and distribution.</td></tr>
-<tr><td>Generality</td><td>4</td><td>The method works across domains. Current examples mainly come from engineering, and not every short-lived task warrants adopting it.</td></tr>
-<tr><td>Setup ease</td><td>4</td><td>A small amount of file copying and rule setup gets it running; existing projects also need an initial experience capture.</td></tr>
-<tr><td>Maintenance ease</td><td>3</td><td>Incremental experience needs periodic review and merging, followed by updates to project mirrors.</td></tr>
-<tr><td>Output longevity</td><td>5</td><td>Verified experience can accumulate over time, remain versioned, and be reused across projects.</td></tr>
-</tbody>
-</table>
-<p>Estimated for a typical individual working across multiple projects, including routine experience maintenance and periodic merging and distribution, but excluding the initial system design. Actual effort varies by project and agent behavior.</p>
-<p>The author’s assessment and estimated maintenance split describe the current project mirror mode. They are not measured working hours, shares of value, or decision authority. No overall score is calculated.</p>
-
-### Automation Level
-
-How far routine operation can run autonomously through AI, CLI tools, or the system after initialization.
-
-Excludes the initial design of the method. High automation does not imply AI decision authority or maintenance-free operation.
-
-| Level | Definition |
-| ---- | ---- |
-| 1 | People do most of the work; AI only assists |
-| 2 | People perform most steps; AI handles selected parts |
-| 3 | People and AI work together, with recurring manual checkpoints |
-| 4 | AI handles most of the process; people intervene at a few checkpoints |
-| 5 | Apart from initialization or exceptions, routine operation is largely autonomous |
-
-### Project Generality
-
-The range of project types and work contexts in which the method applies.
-
-This describes breadth, not quality. A specialized method can be excellent while scoring low on generality.
-
-| Level | Definition |
-| ---- | ---- |
-| 1 | One specific, clearly defined scenario |
-| 2 | A narrow professional domain |
-| 3 | A whole domain, such as software development |
-| 4 | Multiple domains and most knowledge-work projects |
-| 5 | Almost any project involving human–AI collaboration |
-
-### Activation Ease
-
-How little effort it takes to go from choosing the method to installing, initializing, configuring, integrating, and using it.
-
-Covers initialization, configuration, and project adaptation—not just software installation.
-
-| Level | Definition |
-| ---- | ---- |
-| 1 | Extensive learning, design, configuration, and project changes |
-| 2 | Substantial manual preparation and customization |
-| 3 | Standard configuration plus some project adaptation |
-| 4 | Only a small amount of configuration |
-| 5 | Ready to use immediately after installation or initialization |
-
-### Maintenance Ease
-
-How little ongoing human effort is needed once the method is running steadily.
-
-Distinct from automation: routine execution may be highly automated while keeping the system useful still requires merging, distribution, and human review.
-
-| Level | Definition |
-| ---- | ---- |
-| 1 | Frequent, continuous, intensive manual maintenance |
-| 2 | Relatively frequent manual maintenance |
-| 3 | Periodic human involvement |
-| 4 | Occasional maintenance or a few confirmations |
-| 5 | Almost no manual maintenance except for exceptions |
-
-### Output Longevity
-
-How long the outputs accumulated through the method can remain useful.
-
-Describes the useful lifespan of outputs, not the value of the method or merely whether outputs can be reused across projects.
-
-| Level | Definition |
-| ---- | ---- |
-| 1 | Primarily useful for a single task |
-| 2 | Primarily useful for one project phase |
-| 3 | Useful throughout one complete project lifecycle |
-| 4 | Useful over the long term across multiple projects |
-| 5 | Can keep accumulating and remain useful to a person or organization over time |
-<!-- AQUELITY:PROFILE-SCORING:EN-US:END -->
 
 ## Highlights
 
@@ -288,6 +218,7 @@ Projects receive experience from one **experience baseline repository**, capture
 Each experience has a stable ID. The methodology version and AI Experience System baseline version are both traceable. Each project keeps an incremental section for new experience waiting to be merged.
 
 This makes experience traceable, reusable, deduplicable, mergeable, and suitable for long-term AI workflows.
+
 
 ## Installation Options
 
@@ -329,6 +260,19 @@ The first language prompt is bilingual. Complete Chinese and English packages ar
 
 If you do not want to use the CLI, follow the manual onboarding steps below using the complete English package.
 
+Copy only the inner `ai-experience-system/` folder from `AI-Experience-System-Methodology/` into the project root—**do not nest the outer methodology directory inside your project**. Keep the outer package in its long-term location for initialization and merging. The onboarded project contains:
+
+```text
+your-project/
+├── AGENTS.md or another Agent rules entry point
+└── ai-experience-system/
+    ├── 00_ai-experience-index.md
+    ├── 01_pitfall-guide.md
+    ├── 02_short-troubleshooting-experiences.md
+    └── specialized-experiences/
+```
+
+
 ## How to Use
 
 AI Experience System has two main maintenance scenarios:
@@ -351,16 +295,6 @@ One-off demos, tiny scripts, short experiments, and assets with no ongoing maint
 #### Step 3: Copy the experience folder to the project root
 
 The CLI does this automatically. For manual setup, copy only the `ai-experience-system` folder inside `AI-Experience-System-Methodology` to the target project root, keeping its name:
-
-~~~text
-your-project/
-├── ai-experience-system/
-│   ├── 00_ai-experience-index.md
-│   ├── 01_pitfall-guide.md
-│   ├── 02_short-troubleshooting-experiences.md
-│   └── specialized-experiences/
-└── AGENTS.md or another Agent rules entry point
-~~~
 
 The project holds a readable local mirror that can travel with its files.
 
@@ -464,80 +398,121 @@ After reviewing the merge, copy the baseline package's inner `ai-experience-syst
 
 For projects onboarded and registered through the CLI, preview distribution with `npx @aquelity/methods@latest --ui-lang en-US sync-all ai-experience-system --dry-run`, then apply with `npx @aquelity/methods@latest --ui-lang en-US sync-all ai-experience-system --yes`. Local increments or other edits still require project-specific snapshot confirmation; `--yes` does not bypass it. Preview one project with `npx @aquelity/methods@latest --ui-lang en-US sync-project ai-experience-system --project "your-project-path" --dry-run`. See the [CLI guide](cli/README.en-US.md#baseline-distribution) for backup and recovery boundaries. Distribution uses each project’s actual content language and its corresponding local baseline.
 
-## Directory Structure
 
-```text
-ai-experience-system/
-├── LICENSE
-├── NOTICE.md
-├── VERSION.md
-├── cli/                # Installation, onboarding, status, and distribution; assets/dist are generated
-│   ├── README.md
-│   ├── README.en-US.md
-│   ├── catalog/
-│   └── src/
-├── examples/           # Public README examples, not automatically added to the template
-│   ├── zh-CN/
-│   └── en-US/
-├── assets/
-│   ├── ai-experience-system-workflow.zh-CN.svg
-│   ├── ai-experience-system-workflow.en-US.svg
-│   ├── three-minute-onboarding.zh-CN.svg
-│   └── three-minute-onboarding.en-US.svg
-├── README.md
-├── README.zh-CN.md
-├── AI-Experience-System-Methodology/
-│   ├── VERSION.md
-│   ├── AGENTS.md
-│   ├── initialization-prompt-for-ai.md
-│   ├── method.json
-│   ├── method-profile.schema.json
-│   ├── cross-project-merge-prompt-for-ai.md
-│   ├── cross-project-merge-methodology.md
-│   └── ai-experience-system/
-│       ├── 00_ai-experience-index.md
-│       ├── 01_pitfall-guide.md
-│       ├── 02_short-troubleshooting-experiences.md
-│       └── specialized-experiences/
-│           ├── SP-000_specialized-experience-template.md
-│           └── SP-001_remote-command-escaping.md
-└── AI经验体系方法论/
-    ├── VERSION.md
-    ├── method.json
-    ├── method-profile.schema.json
-    ├── AGENTS.md
-    ├── 初始化提示词_AI用.md
-    ├── 跨项目合并提示词_AI用.md
-    ├── 跨项目合并方法论.md
-    └── AI经验体系/
-        ├── 00_AI经验总索引.md
-        ├── 01_避坑指南.md
-        ├── 02_问题处理短经验.md
-        └── 专项经验/
-            ├── SP-000_专项经验模板.md
-            └── SP-001_远端命令多层转义排查.md
-```
+<!-- AQUELITY:PROFILE-SCORING:EN-US:START -->
 
-## Who Is This For
 
-Suitable for:
+## Method Profile and Scoring Standards
 
-- individuals who use AI long-term for development, design, documentation, or product work;
-- users of agent tools such as Codex, Workbuddy, Qoder, TRAE, Antigravity, Cursor, Kilo Code, Roo Code, Cline, and Claude Code;
-- people maintaining multiple projects who want experience to be reusable across projects;
-- people switching between local work, remote workspaces, or different devices;
-- people who want to turn AI workflows from one-off conversations into long-term assets.
+The profile at the top describes how the method operates; it is not a certification or ranking. All five dimensions use integer levels from 1 to 5, with a fixed axis order and scale. Higher is not always better, and no overall score is calculated.
 
-Not suitable for:
+Current levels are assessed for project mirror mode only. Planned shared baselines, automatic partitioning, and MCP capabilities are not counted. The human/AI maintenance split is a separate estimate—not measured hours, value contribution, or decision authority.
 
-- one-off temporary tasks;
-- users who do not want to maintain any rules or documents;
-- projects that are very small and will not be iterated long-term;
-- users who want something plug-and-play but do not want to capture their own experience.
+### Current Profile and Rationale
+
+<p>Primary user: AI-first; primary decision-maker: AI-led; estimated maintenance effort: human 10% / AI 90%.</p>
+<p>Scope: Cross-domain, Individual, Multi-project. Characteristics: File-based, Continuous accumulation, Cross-project reuse.</p>
+<table>
+<thead><tr><th>Dimension</th><th>Level</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td>Automation</td><td>4</td><td>AI handles most routine retrieval, application, and incremental capture; people still initiate and review merging and distribution.</td></tr>
+<tr><td>Generality</td><td>4</td><td>The method works across domains. Current examples mainly come from engineering, and not every short-lived task warrants adopting it.</td></tr>
+<tr><td>Setup ease</td><td>4</td><td>A small amount of file copying and rule setup gets it running; existing projects also need an initial experience capture.</td></tr>
+<tr><td>Maintenance ease</td><td>3</td><td>Incremental experience needs periodic review and merging, followed by updates to project mirrors.</td></tr>
+<tr><td>Scope of Effect</td><td>5</td><td>Verified experience can accumulate over time, remain versioned, and be reused across projects.</td></tr>
+</tbody>
+</table>
+<p>Estimated for a typical individual working across multiple projects, including routine experience maintenance and periodic merging and distribution, but excluding the initial system design. Actual effort varies by project and agent behavior.</p>
+<p>The author’s assessment and estimated maintenance split describe the current project mirror mode. They are not measured working hours, shares of value, or decision authority. No overall score is calculated.</p>
+
+### Primary Decision-maker
+
+Who makes most specific judgments and handling choices during routine operation after the method has been initialized.
+
+| Category | Criteria |
+| ---- | ---- |
+| AI-led | People set goals and boundaries. AI decides when to act, how to handle the work, and how to record results; people confirm at a few checkpoints. |
+| Human-led | People make most specific judgments and choices; AI mainly assists or executes. |
+| Human + AI | Both have recurring decision responsibilities and regularly decide together—not only when exceptions require human confirmation. |
+
+AI doing most of the work does not mean AI makes most decisions. This classification does not replace final human authorization or responsibility, or expand AI permissions.
+
+### Automation Level
+
+How far routine operation can run autonomously through AI, CLI tools, or the system after initialization.
+
+Excludes the initial design of the method. High automation does not imply AI decision authority or maintenance-free operation.
+
+| Level | Definition |
+| ---- | ---- |
+| 1 | People do most of the work; AI only assists |
+| 2 | People perform most steps; AI handles selected parts |
+| 3 | People and AI work together, with recurring manual checkpoints |
+| 4 | AI handles most of the process; people intervene at a few checkpoints |
+| 5 | Apart from initialization or exceptions, routine operation is largely autonomous |
+
+### Project Generality
+
+The range of project types and work contexts in which the method applies.
+
+This describes breadth, not quality. A specialized method can be excellent while scoring low on generality.
+
+| Level | Definition |
+| ---- | ---- |
+| 1 | One specific, clearly defined scenario |
+| 2 | A narrow professional domain |
+| 3 | A whole domain, such as software development |
+| 4 | Multiple domains and most knowledge-work projects |
+| 5 | Almost any project involving human–AI collaboration |
+
+### Activation Ease
+
+How little effort it takes to go from choosing the method to installing, initializing, configuring, integrating, and using it.
+
+Covers initialization, configuration, and project adaptation—not just software installation.
+
+| Level | Definition |
+| ---- | ---- |
+| 1 | Extensive learning, design, configuration, and project changes |
+| 2 | Substantial manual preparation and customization |
+| 3 | Standard configuration plus some project adaptation |
+| 4 | Only a small amount of configuration |
+| 5 | Ready to use immediately after installation or initialization |
+
+### Maintenance Ease
+
+How little ongoing human effort is needed once the method is running steadily.
+
+Distinct from automation: routine execution may be highly automated while keeping the system useful still requires merging, distribution, and human review.
+
+| Level | Definition |
+| ---- | ---- |
+| 1 | Frequent, continuous, intensive manual maintenance |
+| 2 | Relatively frequent manual maintenance |
+| 3 | Periodic human involvement |
+| 4 | Occasional maintenance or a few confirmations |
+| 5 | Almost no manual maintenance except for exceptions |
+
+### Scope of Effect
+
+The scope of tasks, projects, or work by a person or organization that the method’s outputs can continue to serve.
+
+Progresses from a single task to a project phase, a complete project, multiple projects, and long-term practice by a person or organization. This is not a value score for the method or a measure of coverage within one project.
+
+| Level | Definition |
+| ---- | ---- |
+| 1 | Primarily useful for a single task |
+| 2 | Primarily useful for one project phase |
+| 3 | Useful throughout one complete project lifecycle |
+| 4 | Useful over the long term across multiple projects |
+| 5 | Can keep accumulating and remain useful to a person or organization over time |
+<!-- AQUELITY:PROFILE-SCORING:EN-US:END -->
+
 
 ## Feedback and Contributions
 
 Please use [Issues](https://github.com/aquelity/AI-experience-system/issues) to report problems, share your experience, or suggest improvements. **This project does not accept pull requests (PRs).** All changes are evaluated and implemented by the maintainer. See [Contributing guidelines](CONTRIBUTING.md).
+
 
 ## License
 
@@ -553,6 +528,7 @@ Copyright © 2026 Brooks.
 
 Unless otherwise stated, use of this project does not imply official approval, partnership, sponsorship, or endorsement by Brooks, Aquelity, or Danbohu Technology.
 
+
 ## About Aquelity
 
 AI Experience System is created and maintained by Brooks. It is the first open-source methodology in the Aquelity Human–AI Operating Methods Series.
@@ -566,4 +542,3 @@ Business inquiries: [brooks@aquelity.com](mailto:brooks@aquelity.com)
 ### Connect with us
 
 [![X · @AquelityTech](https://img.shields.io/badge/X-%40AquelityTech-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/AquelityTech)
-[![Reddit · r/aquelity](https://img.shields.io/badge/Reddit-r%2Faquelity-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/r/aquelity/)

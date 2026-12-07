@@ -73,9 +73,10 @@ test('真实中英文帮助清楚解释保存目录与 --yes，帮助操作不�
     outputs[language] = result.stdout.replace(/\s+/g, ' ');
   }
   assert.match(outputs['zh-CN'], /将在其下创建 Aquelity 文件夹/);
-  assert.match(outputs['zh-CN'], /保留已有项目经验/);
+  // 共享 CLI 接入计划：--yes 文案改为通用“项目内容”，保留不覆盖语义。
+  assert.match(outputs['zh-CN'], /保留已有项目内容/);
   assert.match(outputs['en-US'], /an Aquelity folder is created inside it/);
-  assert.match(outputs['en-US'], /keep existing project experiences/);
+  assert.match(outputs['en-US'], /keep existing project contents/);
   await assert.rejects(access(config), { code: 'ENOENT' });
 });
 

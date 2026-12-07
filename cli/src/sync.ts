@@ -57,6 +57,7 @@ export async function prepareSync(config: UserConfig, language: Language = 'zh-C
 }
 
 export async function verifySyncSource(source: SyncSource): Promise<void> {
+  if (source.manifest.methodId !== 'ai-experience-system' || source.manifest.workflow === 'project-local' || source.descriptor.workflow === 'project-local') throw new Error('METHOD_SYNC_UNSUPPORTED');
   await assertNoLinks(source.root);
   if (await fingerprint(source.root) !== source.snapshot) throw new Error(msg('分发期间源基线发生变化，请重新预览。', 'The source baseline changed during distribution; preview again.'));
 }
@@ -74,6 +75,7 @@ function assertNotDowngrade(source: string, target: string): void {
 }
 
 export async function planSync(config: UserConfig, source: SyncSource, projectPath: string): Promise<SyncPlan> {
+  await verifySyncSource(source);
   if (!projectPath.trim()) throw new Error(msg('项目路径不能为空。', 'The project path cannot be empty.'));
   const project = path.resolve(projectPath);
   const registered = config.methods[source.manifest.methodId]?.projects ?? [];
@@ -97,7 +99,7 @@ export async function planSync(config: UserConfig, source: SyncSource, projectPa
   const record = validateProjectManifest(await fs.readJson(recordFile));
   if (record.language !== source.manifest.language) throw new Error(msg('源与项目语言不一致。', 'The source and project languages differ.'));
   assertNotDowngrade(source.manifest.methodologyVersion, record.methodologyVersion);
-  assertNotDowngrade(source.manifest.baselineVersion, record.baselineVersion);
+  assertNotDowngrade(source.manifest.baselineVersion!, record.baselineVersion!);
   const index = await fs.readFile(path.join(target, source.descriptor.files.index), 'utf8');
   if (!index.includes(`${source.descriptor.versionLabels.baseline}\x60${record.baselineVersion}\x60`)) throw new Error(msg('项目安装记录与基线版本正文不一致。', 'The project installation record and baseline version text disagree.'));
   const pending = await countPending(project, source.manifest.projectPayloadDirectory, source.descriptor);
@@ -113,7 +115,7 @@ export async function planSync(config: UserConfig, source: SyncSource, projectPa
   const token = createHash('sha256').update(JSON.stringify(['sync-v2', source.manifest.methodId, source.manifest.language, canonical(project), canonical(source.root), source.snapshot, snapshot])).digest('hex');
   await verifySyncSource(source);
   return { project, target, state, reason: same ? msg('内容与版本均一致', 'Contents and versions match') : reasons.join('; ') || msg('可更新到源基线', 'Ready to update to the source baseline'), token, snapshot,
-    backup: `${target}.backup-${randomUUID()}`, baselineVersion: record.baselineVersion, pending: pending.total };
+    backup: `${target}.backup-${randomUUID()}`, baselineVersion: record.baselineVersion!, pending: pending.total };
 }
 
 export async function applySync(source: SyncSource, plan: SyncPlan, tokens: readonly string[] = []): Promise<SyncResult> {

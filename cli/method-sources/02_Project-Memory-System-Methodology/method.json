@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "methodId": "project-memory-system",
+  "methodologyNumber": "02",
+  "displayName": "Project Memory System",
+  "workflow": "project-local",
+  "packageDirectory": "02_Project-Memory-System-Methodology",
+  "methodologyVersion": "1.0",
+  "seriesSeedFile": "assets/series/seed.aqf",
+  "language": "en-US",
+  "projectPayloadDirectory": "project-memory-system",
+  "agentRulesFile": "AGENTS.md",
+  "profile": {
+    "title": "Project Memory System",
+    "basis": "author-estimate",
+    "operatingMode": "project-local",
+    "radar": {
+      "automationLevel": 5,
+      "projectGenerality": 5,
+      "activationEase": 5,
+      "maintenanceEase": 4,
+      "outputLongevity": 3
+    },
+    "primaryConsumer": "ai-first",
+    "maintenanceEffortSplit": { "human": 5, "ai": 95 },
+    "decisionAuthority": "ai-led-bounded",
+    "applicableScenarios": ["Cross-session handoff", "Multi-round discussions", "Multi-phase iteration"],
+    "systemCharacteristics": ["Current truth", "Decision evolution", "Rejected-Approach Immunity"],
+    "rationale": {
+      "automationLevel": "After initialization, AI can follow the rules to read on triggers, assess lasting changes, maintain memory, and update the index. Routine operation has no fixed manual step; exceptions and key decisions still require human confirmation.",
+      "projectGenerality": "Project background, effective conclusions, and decision evolution apply to almost any human–AI project, not only software development.",
+      "activationEase": "The ready-made three-file template, Agent rules, and initialization prompts can be adopted directly. After installation or initialization, no additional workflow design, service deployment, or project changes are needed.",
+      "maintenanceEase": "AI handles most routine maintenance. People provide occasional checks and confirmations for conflicting facts, outdated conclusions, and important decisions.",
+      "outputLongevity": "Memory remains useful throughout its own project's lifecycle as the project evolves. Reusing the template does not turn project-specific memory into a long-term cross-project baseline."
+    },
+    "maintenanceScope": "The effort estimate covers memory reading, organization, updates, and index checks during stable operation. It excludes initial design and initialization, the project's own delivery and development work, and human decision-making.",
+    "disclaimer": "Author estimates, not measured hours. Maintenance effort share is not value contribution or decision authority. No overall score is calculated, and correct AI reading and maintenance are not guaranteed."
+  }
+}

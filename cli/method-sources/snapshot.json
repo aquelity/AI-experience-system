@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "methodId": "project-memory-system",
+  "files": {
+    "02_项目记忆体系方法论/method.json": "814ae6b14be47702ae74eab60e8872c3a92f0e8f93d215b129c56d4714b9aa54",
+    "02_项目记忆体系方法论/AGENTS.md": "6ad208a42b6ac84801b30f298d95c319d3eafaa67bd8cadd6c57d6f435ba77b0",
+    "02_项目记忆体系方法论/VERSION.md": "9d0d7c514bbb21b30b6fcb36b8c2b95cb69e6d1d445d0dfb0553416fa8b45d24",
+    "02_项目记忆体系方法论/五大场景提示词_AI用.md": "4767a296d75967f8ce7403ac68b92a191a4bcbb083cb75dbe491ad56b24e10f0",
+    "02_项目记忆体系方法论/项目记忆体系/00_项目记忆索引与更新规范.md": "2061c032d26092a7572f4a3ee0fa0b169e29eb4e7dce65b1edfa09e50cb1c38b",
+    "02_项目记忆体系方法论/项目记忆体系/00_PROJECT_CONTEXT.md": "3b96ba3ae56cc3ed4e1f1a11889b9be4705d2f26df7cff404655f2bc5703855c",
+    "02_项目记忆体系方法论/项目记忆体系/00_CONVERSATION_MEMORY.md": "bbcae79159523168afaee4d14f03cb1892a0c6032c456159fad3dab23d153476",
+    "02_项目记忆体系方法论/LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "02_项目记忆体系方法论/NOTICE.md": "2552d3f9fcc4a78325ebe9a8f2b079cd129a6ba8ab04056f1c04bb79312969bc",
+    "02_项目记忆体系方法论/assets/series/seed.aqf": "814d9383c74fab8fbce8b227d598b710b38f79bcd0d3492e526326012f8febdd",
+    "02_Project-Memory-System-Methodology/method.json": "36d7a1df88e0b58f20ab9139dec82d8dad5ee5a0748ecb46bd3e831543f3e684",
+    "02_Project-Memory-System-Methodology/AGENTS.md": "8ad26a0b66f8b8d3eb4eb967ca3c25bf5102334f8e821cfd7865a3126aaf6abb",
+    "02_Project-Memory-System-Methodology/VERSION.md": "5eb7c1ccd4244ec2d236cd851fb38c8f6561826cb79efaf0cc41851cad07c65e",
+    "02_Project-Memory-System-Methodology/five-scenario-prompts-for-ai.md": "75a5c38d84ae00ba50cfa80691d6864f93390a2b0bebf4ccfe9839cb2d73e0d7",
+    "02_Project-Memory-System-Methodology/project-memory-system/00_project-memory-index.md": "056b07b5b8d981ae853e3e558c6467e08074c4bf56f4bdc27c4baf34975f3cf7",
+    "02_Project-Memory-System-Methodology/project-memory-system/00_PROJECT_CONTEXT.md": "1fe147c3c324332d27dc8c9053641d99eb0e3d6396896751cba07df35d21f3af",
+    "02_Project-Memory-System-Methodology/project-memory-system/00_CONVERSATION_MEMORY.md": "5c13d9f0db24a2c0a6e59c917df2a026c1edc5e2a9c30a59b4254830ed8041c8",
+    "02_Project-Memory-System-Methodology/LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "02_Project-Memory-System-Methodology/NOTICE.md": "2552d3f9fcc4a78325ebe9a8f2b079cd129a6ba8ab04056f1c04bb79312969bc",
+    "02_Project-Memory-System-Methodology/assets/series/seed.aqf": "814d9383c74fab8fbce8b227d598b710b38f79bcd0d3492e526326012f8febdd"
+  }
+}

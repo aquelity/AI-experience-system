@@ -6,6 +6,7 @@ import { descriptorFor, readCatalog, type MethodCatalog, type MethodDescriptor }
 import { projectBinding } from './binding.js';
 import { msg, type Language } from './i18n.js';
 import { inspectAgentRules, parseAgentTemplate } from './agent-rules.js';
+import { projectPayloadFiles } from '../lib/catalog-schema.mjs';
 
 async function readMarkdownWithoutComments(filePath: string): Promise<string> {
   if (!(await fs.pathExists(filePath))) return '';
@@ -47,6 +48,7 @@ async function inspectAgents(projectRoot: string, methodId = 'ai-experience-syst
 export async function countPending(projectRoot: string, payloadDirectory = 'AI经验体系', descriptor?: MethodDescriptor): Promise<PendingScanResult> {
   const d = descriptor ?? (await readCatalog()).methods.find(d => d.projectPayloadDirectory === payloadDirectory);
   if (!d) throw new Error(msg('无法确认经验载荷布局。', 'Cannot determine the experience payload layout.'));
+  if (d.workflow === 'project-local') throw new Error('METHOD_INCREMENTS_UNSUPPORTED');
   const root = path.join(projectRoot, payloadDirectory);
   const warnings: string[] = [];
   if (!(await fs.pathExists(root)) || !(await fs.stat(root)).isDirectory()) {
@@ -102,7 +104,7 @@ export async function countPending(projectRoot: string, payloadDirectory = 'AI�
   return { tw, se, sp, total: tw + se + sp, warnings };
 }
 
-export async function printStatus(config: UserConfig, cliVersion = 'unknown', language?: Language, catalog?: MethodCatalog): Promise<boolean> {
+async function printExperienceStatus(config: UserConfig, cliVersion = 'unknown', language?: Language, catalog?: MethodCatalog): Promise<boolean> {
   validateConfig(config);
   const resources = catalog ?? await readCatalog();
   console.log('Aquelity Human–AI Operating Methods\n');
@@ -174,5 +176,74 @@ export async function printStatus(config: UserConfig, cliVersion = 'unknown', la
   console.log(`${msg('无法确认安装状态的项目', 'Projects with unverified installation status')}：${invalidPaths}`);
   console.log(`${msg('待合并增量', 'Pending increments')}：${totalPending}`);
   if (!healthy) console.log(msg('部分项目状态未知或不完整，汇总仅包含可读取的数据。', 'Some project states are unknown or incomplete; totals include readable data only.'));
+  return healthy;
+}
+
+async function printLocalStatus(config: UserConfig, resources: MethodCatalog, methodId: string, language?: Language): Promise<boolean> {
+  const projects = config.methods[methodId]?.projects ?? [];
+  let healthy = true;
+  let installed = 0;
+  console.log(`\n${methodId} ${msg('（项目独立维护）', '(maintained per project)')}`);
+  for (const d of resources.methods.filter(d => d.methodId === methodId && (!language || d.language === language))) {
+    const root = path.join(config.aquelityRoot!, 'Methods', d.packageDirectory);
+    if (!await fs.pathExists(root)) continue;
+    installed++;
+    try {
+      await descriptorFor(d.language, true, resources, methodId);
+      const manifest = await readMethodRoot(root, d);
+      console.log(`[${d.language}] ${root}\n${msg('方法论版本', 'Methodology version')}：${manifest.methodologyVersion}`);
+    } catch (error) { healthy = false; console.log(`${msg('方法论包异常', 'Invalid methodology package')}：${String(error)}`); }
+  }
+  if (!installed) { healthy = false; console.log(msg('未找到符合当前语言筛选的方法论包。', 'No methodology package matches the current language filter.')); }
+  let matching = 0;
+  for (const project of projects) {
+    try {
+      const binding = await projectBinding(project, resources, methodId);
+      if (!binding) throw new Error('PROJECT_LOCAL_RECORD_MISSING');
+      if (language && binding.record.language !== language) continue;
+      matching++;
+      const d = binding.descriptor;
+      await descriptorFor(d.language, true, resources, methodId);
+      const root = path.join(config.aquelityRoot!, 'Methods', d.packageDirectory);
+      const source = await readMethodRoot(root, d);
+      const template = parseAgentTemplate(await fs.readFile(path.join(root, source.agentRulesFile), 'utf8'), methodId);
+      console.log(`[${d.language}] ${project}\n   ${msg('接入时方法论版本', 'Methodology version at onboarding')}：${binding.record.methodologyVersion}`);
+      for (const name of projectPayloadFiles(d)) {
+        const file = path.join(binding.payload, name);
+        await assertNoLinks(file);
+        const stat = await fs.stat(file);
+        if (!stat.isFile() || !stat.size || (name !== d.files.personal && !(await fs.readFile(file, 'utf8')).trim())) throw new Error(`PROJECT_LOCAL_INCOMPLETE: ${name}`);
+      }
+      if (!await inspectAgents(project, methodId, template.checkBlock !== null)) healthy = false;
+      console.log(msg(`   ${projectPayloadFiles(d).length} 份体系文件存在且非空；不代表 AI 已初始化、核验或维护其内容。`, `   ${projectPayloadFiles(d).length} system files present and nonempty; this does not prove AI initialization, factual verification, or maintenance.`));
+    } catch (error) {
+      healthy = false;
+      console.log(`[unknown] ${project}：${String(error)}`);
+    }
+  }
+  console.log(`${methodId === 'project-memory-system' ? msg('记忆体系已登记项目', 'Registered memory projects') : msg('本体系已登记项目', 'Registered projects for this methodology')}：${projects.length}；${msg('匹配语言', 'Matching language')}：${matching}`);
+  return healthy;
+}
+
+export async function printStatus(config: UserConfig, cliVersion = 'unknown', language?: Language, catalog?: MethodCatalog, methodId?: string): Promise<boolean> {
+  validateConfig(config);
+  const resources = catalog ?? await readCatalog();
+  if (methodId && !resources.methods.some(d => d.methodId === methodId)) throw new Error('METHOD_UNSUPPORTED');
+  if (!config.aquelityRoot) return printExperienceStatus(config, cliVersion, language, resources);
+  const selected = async (id: string): Promise<boolean> => {
+    if (methodId) return methodId === id;
+    if (config.methods[id]?.projects.length) return true;
+    for (const d of resources.methods.filter(d => d.methodId === id)) {
+      if (await fs.pathExists(path.join(config.aquelityRoot!, 'Methods', d.packageDirectory))) return true;
+    }
+    return false;
+  };
+  const experience = await selected('ai-experience-system');
+  const localIds = [];
+  for (const id of new Set(resources.methods.filter(d => d.workflow === 'project-local').map(d => d.methodId))) if (await selected(id)) localIds.push(id);
+  let healthy = true;
+  if (experience || !localIds.length) healthy = await printExperienceStatus(config, cliVersion, language, resources);
+  else console.log(`Aquelity Human–AI Operating Methods\n${msg('CLI 版本', 'CLI version')}：${cliVersion}`);
+  for (const id of localIds) healthy = await printLocalStatus(config, resources, id, language) && healthy;
   return healthy;
 }

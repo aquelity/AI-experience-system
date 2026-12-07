@@ -46,6 +46,46 @@
         "methodology": "Current methodology version: ",
         "baseline": "Current AI Experience System baseline version: "
       }
+    },
+    {
+      "methodId": "project-memory-system",
+      "language": "zh-CN",
+      "enabled": true,
+      "workflow": "project-local",
+      "sourceLocation": "cli",
+      "sourcePackageDirectory": "02_项目记忆体系方法论",
+      "payloadKeys": ["index", "context", "conversationMemory"],
+      "packageDirectory": "02_项目记忆体系方法论",
+      "projectPayloadDirectory": "项目记忆体系",
+      "files": {
+        "index": "00_项目记忆索引与更新规范.md",
+        "context": "00_PROJECT_CONTEXT.md",
+        "conversationMemory": "00_CONVERSATION_MEMORY.md",
+        "agentRules": "AGENTS.md",
+        "version": "VERSION.md",
+        "initializationPrompt": "五大场景提示词_AI用.md"
+      },
+      "versionLabels": { "methodology": "当前方法论版本：" }
+    },
+    {
+      "methodId": "project-memory-system",
+      "language": "en-US",
+      "enabled": true,
+      "workflow": "project-local",
+      "sourceLocation": "cli",
+      "sourcePackageDirectory": "02_Project-Memory-System-Methodology",
+      "payloadKeys": ["index", "context", "conversationMemory"],
+      "packageDirectory": "02_Project-Memory-System-Methodology",
+      "projectPayloadDirectory": "project-memory-system",
+      "files": {
+        "index": "00_project-memory-index.md",
+        "context": "00_PROJECT_CONTEXT.md",
+        "conversationMemory": "00_CONVERSATION_MEMORY.md",
+        "agentRules": "AGENTS.md",
+        "version": "VERSION.md",
+        "initializationPrompt": "five-scenario-prompts-for-ai.md"
+      },
+      "versionLabels": { "methodology": "Current methodology version: " }
     }
   ]
 }

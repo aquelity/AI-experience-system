@@ -8,7 +8,8 @@ export interface MethodManifest {
   displayName: string;
   packageDirectory: string;
   methodologyVersion: string;
-  baselineVersion: string;
+  baselineVersion?: string;
+  workflow?: 'baseline-cycle' | 'project-local';
   language: string;
   projectPayloadDirectory: string;
   agentRulesFile: string;

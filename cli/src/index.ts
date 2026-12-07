@@ -25,12 +25,12 @@ try { explicitUi = rawUi === undefined ? undefined : withUi('bilingual', () => p
 catch (error) { console.error(String(error)); process.exit(1); }
 effectiveUi = explicitUi ?? 'bilingual';
 const label = (zh: string, en: string) => withUi(effectiveUi, () => msg(zh, en));
-async function inUi<T>(config: UserConfig, content: Language | undefined, projects: string[], action: () => Promise<T>): Promise<T> {
+async function inUi<T>(config: UserConfig, content: Language | undefined, projects: string[], action: () => Promise<T>, methodId = 'ai-experience-system'): Promise<T> {
   const actual = new Set<Language>();
   let unknown = false;
   if (!content) for (const project of projects) {
     try {
-      const binding = await projectBinding(project);
+      const binding = await projectBinding(project, undefined, methodId);
       if (binding) actual.add(binding.descriptor.language); else unknown = true;
     } catch { unknown = true; }
   }
@@ -46,15 +46,15 @@ function validateNonInteractive(yes: boolean | undefined, project: string | unde
 
 interface InstallOptions { root?: string; project?: string; yes?: boolean; lang?: string }
 async function install(method: string, positional: string | undefined, options: InstallOptions, first: boolean): Promise<void> {
-  if (method !== 'ai-experience-system') throw new Error(label(`当前版本不支持方法论：${method}`, `Unsupported methodology: ${method}`));
+  if (!(await readCatalog()).methods.some(d => d.methodId === method)) throw new Error(label(`当前版本不支持方法论：${method}`, `Unsupported methodology: ${method}`));
   const requested = options.lang === undefined ? undefined : withUi(explicitUi ?? 'bilingual', () => parseLanguage(options.lang!));
   const config = await withUi(explicitUi ?? requested ?? 'bilingual', loadConfig);
   await inUi(config, requested, [], async () => {
     let project = options.project ?? positional;
     validateNonInteractive(options.yes, project, options.root);
     // Explicit unavailable language must fail before any center/config/project writes.
-    if (requested) await descriptorFor(requested, true);
-    let binding = project ? await projectBinding(path.resolve(project)) : undefined;
+    if (requested) await descriptorFor(requested, true, undefined, method);
+    let binding = project ? await projectBinding(path.resolve(project), undefined, method) : undefined;
     if (requested) assertLanguage(binding, requested);
     let language = requested ?? binding?.descriptor.language;
     const nonInteractive = options.yes || !process.stdin.isTTY;
@@ -70,11 +70,11 @@ async function install(method: string, positional: string | undefined, options: 
         }))
       });
     }
-    const descriptor = await descriptorFor(language, true);
+    const descriptor = await descriptorFor(language, true, undefined, method);
     await inUi(config, language, [], async () => {
       if (!project) project = await input({ message: msg('请输入需要接入的项目根目录：', 'Enter the project root directory:'), validate: v => !!v.trim() || msg('目录不能为空', 'The directory cannot be empty') });
       project = path.resolve(project);
-      binding = await projectBinding(project);
+      binding = await projectBinding(project, undefined, method);
       assertLanguage(binding, language!);
       if (!first && !config.aquelityRoot) throw new Error(msg('尚未设置方法论保存位置，请先执行 init。', 'No methodology storage location is configured; run init first.'));
       if (nonInteractive && !options.root && !config.aquelityRoot) throw new Error(msg('非交互首次安装必须提供 --root。', 'The first non-interactive installation requires --root.'));
@@ -94,13 +94,22 @@ program
   .option('--ui-lang <language>', label('仅控制界面语言：zh-CN / en-US；不改变内容', 'Interface language only: zh-CN / en-US; does not change content'));
 
 program
+  .command('list')
+  .description(label('查看 CLI 内置的方法论和内容语言', 'List bundled methodologies and content languages'))
+  .action(async () => {
+    for (const d of (await readCatalog()).methods) {
+      console.log(`${d.methodId} [${d.language}] — ${d.enabled ? label('可安装', 'Available') : label('暂不可用', 'Unavailable')}`);
+    }
+  });
+
+program
   .command('init')
   .argument('[method]', label('方法论 ID', 'Methodology ID'), 'ai-experience-system')
   .argument('[projectPath]', label('可选：首个项目根目录', 'Optional first project root'))
   .option('--root <path>', label('Aquelity 方法论保存目录；将在其下创建 Aquelity 文件夹', 'Directory for Aquelity methodologies; an Aquelity folder is created inside it'))
   .option('--project <path>', label('首个项目根目录；优先于位置参数', 'First project root; takes precedence over the positional argument'))
   .option('--lang <language>', label('内容语言：zh-CN / en-US', 'Content language: zh-CN / en-US'))
-  .option('--yes', label('跳过交互确认；保留已有项目经验，不覆盖未知来源目录', 'Skip prompts; keep existing project experiences and never overwrite unknown directories'))
+  .option('--yes', label('跳过交互确认；保留已有项目内容，不覆盖未知来源目录', 'Skip prompts; keep existing project contents and never overwrite unknown directories'))
   .description(label('首次安装方法论包，并接入第一个项目', 'Install a methodology package and connect the first project'))
   .action((method: string, project: string | undefined, options: InstallOptions) => install(method, project, options, true));
 
@@ -110,20 +119,23 @@ program
   .argument('[projectPath]', label('可选：项目根目录', 'Optional project root'))
   .option('--project <path>', label('项目根目录；优先于位置参数', 'Project root; takes precedence over the positional argument'))
   .option('--lang <language>', label('内容语言：zh-CN / en-US', 'Content language: zh-CN / en-US'))
-  .option('--yes', label('跳过交互确认；保留已有项目经验，不覆盖未知来源目录', 'Skip prompts; keep existing project experiences and never overwrite unknown directories'))
+  .option('--yes', label('跳过交互确认；保留已有项目内容，不覆盖未知来源目录', 'Skip prompts; keep existing project contents and never overwrite unknown directories'))
   .description(label('把已安装的方法论接入第二个或后续项目', 'Connect an installed methodology to another project'))
   .action((method: string, project: string | undefined, options: InstallOptions) => install(method, project, options, false));
 
 program
   .command('status')
+  .alias('doctor')
+  .option('--method <id>', label('仅检查指定方法论', 'Inspect only the specified methodology'))
   .option('--lang <language>', label('按内容语言筛选；不指定则显示全部', 'Filter by content language; omit to show all'))
   .description(label('查看方法论包、版本、已接入项目和待合并增量', 'Show packages, versions, registered projects and pending increments'))
-  .action(async (options: { lang?: string }) => {
+  .action(async (options: { lang?: string; method?: string }) => {
     const language = options.lang === undefined ? undefined : withUi(explicitUi ?? 'bilingual', () => parseLanguage(options.lang!));
     const config = await withUi(explicitUi ?? language ?? 'bilingual', loadConfig);
-    await inUi(config, language, config.methods['ai-experience-system']?.projects ?? [], async () => {
-      if (!await printStatus(config, CLI_VERSION, language)) process.exitCode = 1;
-    });
+    const projects = Object.entries(config.methods).filter(([id]) => !options.method || id === options.method).flatMap(([, entry]) => entry.projects);
+    await inUi(config, language, projects, async () => {
+      if (!await printStatus(config, CLI_VERSION, language, undefined, options.method)) process.exitCode = 1;
+    }, options.method);
   });
 
 for (const batch of [false, true]) {
@@ -136,7 +148,7 @@ for (const batch of [false, true]) {
     .description(batch ? label('按实际语言向所有登记项目分发基线', 'Distribute baselines to registered projects by actual language') : label('向一个登记项目分发对应语言基线', 'Distribute the matching baseline to one registered project'));
   if (!batch) command.requiredOption('--project <path>', label('已登记的项目根目录', 'Registered project root'));
   command.action(async (method: string, options: SyncOptions & { project?: string; lang?: string }) => {
-    if (method !== 'ai-experience-system') throw new Error(label(`当前版本不支持方法论：${method}`, `Unsupported methodology: ${method}`));
+    if (method !== 'ai-experience-system') throw new Error(label(`METHOD_SYNC_UNSUPPORTED：${method} 不支持经验基线分发。项目独立体系由各项目自行维护。`, `METHOD_SYNC_UNSUPPORTED: ${method} does not support experience-baseline distribution. Project-local systems are maintained independently.`));
     const language = options.lang === undefined ? undefined : withUi(explicitUi ?? 'bilingual', () => parseLanguage(options.lang!));
     const config = await withUi(explicitUi ?? language ?? 'bilingual', loadConfig);
     const projects = batch ? config.methods[method]?.projects ?? [] : [options.project!];

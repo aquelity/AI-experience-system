@@ -98,6 +98,7 @@
       }
     },
     "decisionAuthority": {
+      "description": "Who makes most routine operational decisions after initialization, not who holds final authorization or responsibility: human-led, hybrid (human and AI), or ai-led-bounded (AI-led within human-defined goals and boundaries).",
       "enum": [
         "human-led",
         "hybrid",

@@ -28,7 +28,7 @@
         "ai": { "type": "integer", "minimum": 0, "maximum": 100 }
       }
     },
-    "decisionAuthority": { "enum": ["human-led", "hybrid", "ai-led-bounded"] },
+    "decisionAuthority": { "description": "初始化后日常运行中的主要决策方，而非最终授权或责任归属：human-led 人主导、hybrid 人机协同、ai-led-bounded AI 主导且受人设定的目标与边界约束。", "enum": ["human-led", "hybrid", "ai-led-bounded"] },
     "applicableScenarios": {
       "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true,
       "items": { "type": "string", "minLength": 1, "maxLength": 12 }

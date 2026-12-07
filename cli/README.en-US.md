@@ -2,9 +2,9 @@
 
 Command-line installer for the Aquelity Human–AI Operating Methods Series.
 
-[English](README.en-US.md) | [简体中文](README.md)
+[English](https://www.npmjs.com/package/@aquelity/methods#english) | [简体中文](https://www.npmjs.com/package/@aquelity/methods#简体中文)
 
-Version `0.1.8` supports complete Chinese and English methodology packages, local installation, project onboarding, read-only status, shared completion checks, and mirror distribution.
+The CLI provides bilingual interaction, local installation, project onboarding, read-only diagnostics, and shared completion checks. AI Experience System uses a baseline cycle; Project Memory is maintained independently per project, without cross-project merging or redistribution.
 
 ## Quick Start
 
@@ -25,7 +25,7 @@ npx @aquelity/methods@latest --ui-lang en-US status
 
 ## Language Selection
 
-The first prompt is bilingual: `请选择方法论语言 / Choose a methodology language`. Choose `zh-CN` or `en-US`. Both packages are complete; no automatic fallback or language migration occurs.
+The first prompt is bilingual: `请选择方法论语言 / Choose a methodology language`. Available content languages depend on the selected methodology: Experience and Memory both provide Chinese and English. An English interface does not imply English content availability. No automatic fallback or language migration occurs.
 
 | Command | Meaning of `--lang` | When omitted |
 | ------- | ------------------ | ------------ |
@@ -36,7 +36,7 @@ The first prompt is bilingual: `请选择方法论语言 / Choose a methodology 
 
 `--ui-lang` is a global option placed before the command. It changes interface text only, not content, project filtering, or stored preferences. Interface priority is: explicit UI override, current explicit or selected content language, uniquely identified project language, last successful onboarding preference, then bilingual. Read-only checks, previews, cancellation, and failures do not save a new language preference.
 
-One project uses one content language. Conflicting directories or records, dual-language payloads, or unknown provenance cause a stop without modifying rules or taking over unknown content.
+Each methodology within a project uses one content language. Different methodologies have independent bindings. Conflicting directories or records, dual-language payloads for the same methodology, or unknown provenance cause a stop without modifying rules or taking over unknown content.
 
 ## Agent Rules and Completion Checks
 
@@ -77,12 +77,12 @@ On failure, the CLI attempts to restore the previous directory. If another write
 
 ## Installation Safety
 
-- Current support is mirror-mode installation, onboarding, status, and distribution—not shared-baseline mode or automatic semantic merging.
+- Experience support is mirror-mode installation, onboarding, status, and distribution. Memory supports independent installation, onboarding, and diagnostics, not baseline replacement. Neither provides shared-baseline mode or automatic semantic merging.
 - Reusing a valid local methodology package preserves its actual installed baseline; the bundled version does not silently overwrite it.
 - Unattended repeat onboarding preserves existing experience and versions. Interactive replacement requires a backup. Unknown directories are not taken over.
 - Attachment failures attempt to revert changes from that operation without overwriting concurrent work. Recovery errors and backup paths are reported. A methodology package already installed locally is retained if project attachment later fails; these outcomes are reported separately.
 - Symlinks and Windows junctions are not supported for installation. Existing operation locks require inspection; the CLI does not steal them.
-- No uninstall command is exposed. Internal text-composition support for removing one managed block is not an automatic uninstall feature or a promise of other methodology commands.
+- No uninstall command is exposed. Internal text-composition support for removing one managed block is not automatic uninstall or support for methodologies outside the catalog.
 - A newly installed complete baseline package includes the content LICENSE and NOTICE; only the runtime payload goes into the project.
 
 Configuration lives in the operating system's user configuration directory. For isolated tests, set `AQUELITY_CONFIG_DIR` to a separate directory; this is not the experience-content directory. Never run destructive acceptance tests on real projects.
@@ -105,4 +105,32 @@ Use pnpm to build, pack, and verify the actual package. Extract it into a clean 
 
 ## Licensing
 
-CLI code is Apache-2.0; bundled methodology content remains CC BY 4.0. The npm package includes both `assets/methods/LICENSE` and `assets/methods/NOTICE.md`. Methodology, experience baseline, and CLI versions are independent. Aquelity names, logos, and series marks are excluded from the license grant. See [LICENSE](LICENSE). In the source repository, the content notice is the repository-root `NOTICE.md` (`../NOTICE.md` from this directory); in the installed npm package, it is `assets/methods/NOTICE.md`. These locations differ between the two distributions.
+CLI code is Apache-2.0; bundled methodology content remains CC BY 4.0. The npm package includes both `assets/methods/LICENSE` and `assets/methods/NOTICE.md`. Methodology, experience baseline, and CLI versions are independent. Aquelity names, logos, and series marks are excluded from the license grant. See [LICENSE](https://github.com/aquelity/AI-experience-system/blob/main/cli/LICENSE). In the source repository, the content notice is the repository-root `NOTICE.md` (`../NOTICE.md` from this directory); in the installed npm package, it is `assets/methods/NOTICE.md`. These locations differ between the two distributions.
+
+## Choosing a Methodology and Project Memory
+
+`list` shows bundled methods and languages. `init` and `add-project` accept `ai-experience-system` or `project-memory-system`; omitting the ID still defaults to experience. Multiple methodologies may coexist in one project, with independent language/version records and a shared completion-check region.
+
+Use Project Memory from the built source directory:
+
+```bash
+node dist/index.js list
+node dist/index.js --ui-lang en-US init project-memory-system
+node dist/index.js --ui-lang en-US add-project project-memory-system
+node dist/index.js --ui-lang en-US status --method project-memory-system
+node dist/index.js --ui-lang en-US doctor --method project-memory-system
+```
+
+Memory installs three Markdown files (index, current truth, history) and a hidden installation record. Repeat onboarding preserves memory and its version; no template-replacement option is offered. Unknown or incomplete existing directories cause a stop. Do not delete valuable memory to make installation proceed; manual onboarding remains available under the methodology instructions.
+
+For an ongoing project, give the installed initialization prompt to AI; the CLI does not invent project facts. New projects accumulate actual decisions, not fictitious history. `doctor` is a read-only `status` alias, not automatic repair or proof of AI initialization. Baseline `sync-project` and `sync-all` explicitly reject memory. The baseline-distribution and interactive replacement instructions above apply only to AI Experience System.
+
+Edit memory content in its own methodology repository, then explicitly refresh the snapshot:
+
+```bash
+node scripts/stage-memory-sources.mjs --source "path-to-project-memory-public-root"
+pnpm build
+```
+
+Tracked `method-sources/` files are generated snapshots, not a second editorial source. They contain only allowlisted bilingual materials, corresponding LICENSE/NOTICE files, and file hashes, never private source paths. Normal builds verify the snapshot inside the public checkout without another repository or private Workspace. Re-export instead of editing snapshots by hand. Each installed package uses its own source's licensing declarations.
+

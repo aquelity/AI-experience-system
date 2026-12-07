@@ -42,7 +42,8 @@ for (const [name, change] of [
   ['禁止夹带完整密钥字段', { fullKey: 'not-allowed' }]
 ]) test(`种子校验拒绝：${name}`, () => assert.throws(() => validateSeriesSeed({ ...first, ...change }, 'ai-experience-system'), /SEED_/));
 
-for (const d of catalog.methods) {
+// 正式首枚份额属于 01，其他方法论使用独立份额，不能复制 01 身份。
+for (const d of catalog.methods.filter(d => d.methodId === 'ai-experience-system')) {
   test(`${d.language}: 构建资源与源相同，安装只放外层，经验镜像不携带种子`, async () => {
     await fs.remove(configFile);
     const base = await fs.mkdtemp(path.join(root, `${d.language}-`));
@@ -68,6 +69,35 @@ for (const d of catalog.methods) {
     assert.equal(await fingerprint(copy), before);
   });
 }
+
+const memoryDescriptors = catalog.methods.filter(d => d.methodId === 'project-memory-system');
+test('02 双语份额同字节且独立于 01，身份与正式摘要固定', async () => {
+  assert.equal(memoryDescriptors.length, 2);
+  const copies = await Promise.all(memoryDescriptors.map(d => fs.readFile(path.join(assets, d.packageDirectory, 'assets/series/seed.aqf'))));
+  assert.deepEqual(copies[0], copies[1]);
+  const seed = JSON.parse(copies[0].toString('utf8'));
+  validateSeriesSeed(seed, 'project-memory-system');
+  assert.equal(seed.seedId, 'project-memory-system.seed.1');
+  assert.equal(seed.shareSha256, '04f98ceb775ad454d10fc0c5b09e1cf09a7118fceca7bf86f44e99d1ae832777');
+  assert.notEqual(seed.shareSha256, first.shareSha256);
+});
+for (const d of memoryDescriptors) test(`${d.language}: 02 份额只安装到外层，不进入项目记忆或规则`, async () => {
+  await fs.remove(configFile);
+  const base = await fs.mkdtemp(path.join(root, `memory-${d.language}-`));
+  const center = await ensureLocalCenter({ schemaVersion: 1, methods: {} }, { rootParent: base, descriptor: d, yes: true });
+  const project = path.join(base, 'project'); await fs.ensureDir(project);
+  await attachProject(center.config, center.methodRoot, center.manifest, { projectPath: project, descriptor: d, yes: true });
+  assert.equal(center.manifest.seriesSeedFile, 'assets/series/seed.aqf');
+  assert.deepEqual(await fs.readFile(path.join(center.methodRoot, center.manifest.seriesSeedFile)), await fs.readFile(path.join(assets, d.packageDirectory, center.manifest.seriesSeedFile)));
+  assert.equal(await fs.pathExists(path.join(project, d.projectPayloadDirectory, 'assets')), false);
+  assert.doesNotMatch(await fs.readFile(path.join(project, 'AGENTS.md'), 'utf8'), /seed\.aqf|keyShare|project-memory-system\.seed\.1/);
+  const copy = path.join(base, 'damaged'); await fs.copy(path.join(assets, d.packageDirectory), copy);
+  const seedFile = path.join(copy, center.manifest.seriesSeedFile);
+  const value = await fs.readJson(seedFile); value.shareSha256 = '0'.repeat(64); await fs.writeJson(seedFile, value);
+  const before = await fingerprint(copy);
+  await assert.rejects(validatePackage(copy, d), /SEED_INTEGRITY_INVALID/);
+  assert.equal(await fingerprint(copy), before);
+});
 
 test('真实认证加密验证：全份额可解，省略或改动任一份额失败，内容可独立换版', () => {
   // 后两份只用于本测试，不是未来方法论的正式份额，不保存正式密钥／密文。

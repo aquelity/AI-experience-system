@@ -1,0 +1,12 @@
+{
+  "format": "aquelity-key-seed",
+  "schemaVersion": 1,
+  "seriesId": "aquelity-human-ai-operating-methods",
+  "seedId": "project-memory-system.seed.1",
+  "methodId": "project-memory-system",
+  "encoding": "base64",
+  "shareBytes": 32,
+  "keyShare": "O5jz/l8jQVDrOBeZ12Uvd18T14KyLsp3T+f3oKEY31w=",
+  "shareSha256": "04f98ceb775ad454d10fc0c5b09e1cf09a7118fceca7bf86f44e99d1ae832777",
+  "combination": "xor-256-all-required-v1"
+}

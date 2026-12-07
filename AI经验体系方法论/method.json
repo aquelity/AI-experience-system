@@ -23,7 +23,7 @@
     },
     "primaryConsumer": "ai-first",
     "maintenanceEffortSplit": { "human": 10, "ai": 90 },
-    "decisionAuthority": "human-led",
+    "decisionAuthority": "ai-led-bounded",
     "applicableScenarios": ["跨领域方法", "个人", "多项目"],
     "systemCharacteristics": ["文件化", "持续积累", "跨项目复用"],
     "rationale": {

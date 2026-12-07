@@ -1,6 +1,6 @@
 {
   "name": "@aquelity/methods",
-  "version": "0.1.8",
+  "version": "0.1.10",
   "description": "CLI for installing and managing Aquelity Human–AI Operating Methods",
   "type": "module",
   "bin": {
@@ -12,14 +12,16 @@
     "lib/catalog-schema.mjs",
     "README.md",
     "README.en-US.md",
+    "README.zh-CN.md",
     "LICENSE"
   ],
   "scripts": {
     "clean": "node ./scripts/clean.mjs",
+    "build:readme": "node ./scripts/generate-readme.mjs",
     "build:assets": "node ./scripts/build-assets.mjs",
-    "build": "node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json",
-    "test": "node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json && node --test test/*.test.mjs",
-    "prepack": "node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json && node --test test/*.test.mjs"
+    "build": "node ./scripts/generate-readme.mjs --check && node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json",
+    "test": "node ./scripts/generate-readme.mjs --check && node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json && node --test test/*.test.mjs",
+    "prepack": "node ./scripts/generate-readme.mjs --check && node ./scripts/clean.mjs && node ./scripts/build-assets.mjs && tsc -p tsconfig.json && node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=22"

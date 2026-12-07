@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "methodId": "project-memory-system",
+  "methodologyNumber": "02",
+  "displayName": "项目记忆体系",
+  "workflow": "project-local",
+  "packageDirectory": "02_项目记忆体系方法论",
+  "methodologyVersion": "1.0",
+  "seriesSeedFile": "assets/series/seed.aqf",
+  "language": "zh-CN",
+  "projectPayloadDirectory": "项目记忆体系",
+  "agentRulesFile": "AGENTS.md",
+  "profile": {
+    "title": "项目记忆体系",
+    "basis": "author-estimate",
+    "operatingMode": "project-local",
+    "radar": {
+      "automationLevel": 5,
+      "projectGenerality": 5,
+      "activationEase": 5,
+      "maintenanceEase": 4,
+      "outputLongevity": 3
+    },
+    "primaryConsumer": "ai-first",
+    "maintenanceEffortSplit": { "human": 5, "ai": 95 },
+    "decisionAuthority": "ai-led-bounded",
+    "applicableScenarios": ["跨会话接手", "多轮讨论", "多阶段迭代"],
+    "systemCharacteristics": ["当前真相", "决策演进", "旧方案免疫"],
+    "rationale": {
+      "automationLevel": "初始化后，AI 可按规则完成触发读取、长期结论判断、记忆更新与索引维护；日常运行没有固定人工操作节点，异常与关键决策仍需人确认。",
+      "projectGenerality": "项目背景、当前有效结论及决策演进适用于几乎所有人与 AI 协作的项目，不限于软件开发。",
+      "activationEase": "现成三文件模板、Agent 规则与初始化提示词可直接接入；完成安装或初始化后即可使用，无需另行设计流程、部署服务或改造项目。",
+      "maintenanceEase": "日常维护主要由 AI 承担，人只需低频检查，以及对事实冲突、过时口径和重要决策作少量确认。",
+      "outputLongevity": "记忆主要服务本项目的完整生命周期，随着项目演进持续发挥作用；模板可以复用，但具体项目记忆不因此等同于跨项目长期基线。"
+    },
+    "maintenanceScope": "维护投入估计针对稳定运行后的记忆读取、整理、更新和索引核对，不包含首次设计与初始化，也不包含项目本身的业务执行、开发工作和人的关键决策。",
+    "disclaimer": "作者评估，非实测工时；维护投入比不代表价值贡献或决策权。五维不计算综合总分，也不承诺 AI 一定正确读取和维护。"
+  }
+}

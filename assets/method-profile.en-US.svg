@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" role="img" aria-labelledby="title description" lang="en-US">
 <title id="title">AI Experience System · Method Profile</title>
-<desc id="description">Automation 4 / Generality 4 / Setup ease 4 / Maintenance ease 3 / Output longevity 5. Estimated maintenance effort: human 10% / AI 90%. The author’s assessment and estimated maintenance split describe the current project mirror mode. They are not measured working hours, shares of value, or decision authority. No overall score is calculated.</desc>
+<desc id="description">Automation 4 / Generality 4 / Setup ease 4 / Maintenance ease 3 / Scope of Effect 5. Estimated maintenance effort: human 10% / AI 90%. The author’s assessment and estimated maintenance split describe the current project mirror mode. They are not measured working hours, shares of value, or decision authority. No overall score is calculated.</desc>
 <defs>
 <linearGradient id="canvas" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
 <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#3c73f6"/><stop offset="1" stop-color="#2445b5"/></linearGradient>
@@ -39,16 +39,16 @@
 <text x="301" y="176" class="axis" text-anchor="middle">Generality</text><text x="301" y="201" class="score" text-anchor="middle">4</text>
 <text x="260" y="333" class="axis" text-anchor="middle">Setup ease</text><text x="260" y="358" class="score" text-anchor="middle">4</text>
 <text x="105" y="333" class="axis" text-anchor="middle">Maintenance ease</text><text x="105" y="358" class="score" text-anchor="middle">3</text>
-<text x="61" y="176" class="axis" text-anchor="middle">Output longevity</text><text x="61" y="201" class="score" text-anchor="middle">5</text>
+<text x="61" y="176" class="axis" text-anchor="middle">Scope of Effect</text><text x="61" y="201" class="score" text-anchor="middle">5</text>
 <path d="M354 75 V362" stroke="#e1e8f2"/>
 <rect x="380" y="73" width="198" height="66" rx="12" fill="#f0f5ff" stroke="#dfe8fb"/>
 <rect x="591" y="73" width="221" height="66" rx="12" fill="#fff8e9" stroke="#f4e9cb"/>
 <text x="396" y="96" class="caption">Primary user</text>
 <g data-icon="ai" aria-hidden="true" transform="translate(396 104) scale(0.9583333333333334)" fill="none" stroke="#2757d9" color="#2757d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M2 11v5m20-5v5M8 16h8"/><circle cx="8.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.9" fill="currentColor" stroke="none"/></g>
 <text x="432" y="124" class="role" style="fill:#2757d9">AI-first</text>
-<text x="607" y="96" class="caption">Key decisions</text>
-<g data-icon="human" aria-hidden="true" transform="translate(607 104) scale(0.9583333333333334)" fill="none" stroke="#8b5f18" color="#8b5f18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></g>
-<text x="643" y="124" class="role" style="fill:#8b5f18">Human-led</text>
+<text x="607" y="96" class="caption">Primary decision-maker</text>
+<g data-icon="ai" aria-hidden="true" transform="translate(607 104) scale(0.9583333333333334)" fill="none" stroke="#8b5f18" color="#8b5f18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M2 11v5m20-5v5M8 16h8"/><circle cx="8.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.9" fill="currentColor" stroke="none"/></g>
+<text x="643" y="124" class="role" style="fill:#8b5f18">AI-led</text>
 <rect x="380" y="154" width="432" height="151" rx="14" fill="#eef4ff"/>
 <text x="402" y="181" font-size="14" font-weight="600">Maintenance effort</text>
 <rect x="754" y="166" width="38" height="21" rx="10" fill="#dce7ff"/>

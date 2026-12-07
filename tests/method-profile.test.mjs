@@ -6,13 +6,43 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { AXES, START, END, validateProfile, validateSchema, renderSvg, renderReadmeBlock, renderEnglishReadmeBlock, renderProfileDetails, replaceManagedBlock, generate } from '../scripts/generate-method-profile.mjs';
-import { SCORING, renderScoringChapter, replaceScoringChapter } from '../scripts/lib/profile-scoring.mjs';
+import { SCORING, renderDecisionGuidance, renderScoringChapter, replaceScoringChapter } from '../scripts/lib/profile-scoring.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const manifest = JSON.parse(await readFile(path.join(root, 'AI经验体系方法论', 'method.json'), 'utf8'));
 const schema = JSON.parse(await readFile(path.join(root, 'AI经验体系方法论', 'method-profile.schema.json'), 'utf8'));
 const copy = value => structuredClone(value);
+
+// Brooks 确认改展示名，五档和既有机器字段不迁移。
+test('第五维度统一成果作用域与 Scope of Effect，保留五档、限定说明与数据字段', () => {
+  assert.deepEqual(AXES[4], ['outputLongevity', '成果作用域']);
+  assert.equal(SCORING['zh-CN'][4][0], '成果作用域');
+  assert.equal(SCORING['en-US'][4][0], 'Scope of Effect');
+  assert.ok(SCORING['zh-CN'][4][2].includes('不是方法论价值评分，也不衡量单个项目内的覆盖宽度。'));
+  assert.ok(SCORING['en-US'][4][2].includes('not a value score for the method or a measure of coverage within one project'));
+  assert.deepEqual(SCORING['zh-CN'][4][3], ['主要服务单次任务', '主要服务某个项目阶段', '主要服务一个完整项目生命周期', '可以跨多个项目长期使用', '可以持续积累，长期伴随个人或组织']);
+  assert.match(renderSvg(manifest.profile), /成果作用域/);
+  assert.match(renderSvg(manifest.profile, 'en-US'), /Scope of Effect/);
+});
 const sourceReadme = `用户原有标题\r\n\r\n${START}\r\n旧内容\r\n${END}\r\n\r\n## 目录\r\n\r\n<!-- AQUELITY:PROFILE-SCORING:ZH-CN:START -->\r\n<!-- AQUELITY:PROFILE-SCORING:ZH-CN:END -->\r\n用户原有正文：不要覆盖。\r\n`;
+
+test('主要决策方区分三种日常判断分工，不等于工作量或最终授权', () => {
+  const labels = { 'human-led': ['人主导', 'Human-led'], hybrid: ['人机协同', 'Human + AI'], 'ai-led-bounded': ['AI 主导', 'AI-led'] };
+  for (const [role, [chinese, english]] of Object.entries(labels)) {
+    const p = { ...manifest.profile, decisionAuthority: role };
+    validateProfile(p, schema);
+    assert.ok(renderSvg(p).includes(chinese));
+    assert.ok(renderSvg(p, 'en-US').includes(english));
+  }
+  assert.match(renderDecisionGuidance('zh-CN'), /日常运行过程中/);
+  assert.match(renderDecisionGuidance('zh-CN'), /不等于 AI 作出大部分决策/);
+  assert.match(renderDecisionGuidance('zh-CN'), /最终授权与责任边界/);
+  assert.match(renderDecisionGuidance('en-US'), /routine operation/);
+  assert.match(renderDecisionGuidance('en-US'), /does not mean AI makes most decisions/);
+  assert.match(renderDecisionGuidance('en-US'), /final human authorization or responsibility/);
+  assert.throws(() => renderDecisionGuidance('fr-FR'), /不支持/);
+  for (const lang of ['zh-CN', 'en-US']) assert.ok(renderScoringChapter(lang).includes(renderDecisionGuidance(lang)));
+});
 
 async function fixture() {
   const directory = await mkdtemp(path.join(tmpdir(), 'aquelity-profile-中文 '));
@@ -29,6 +59,7 @@ test('获确认的中文实例通过公开 Schema 和合计校验，保留现有
   validateProfile(manifest.profile, schema);
   assert.deepEqual(AXES.map(([key]) => manifest.profile.radar[key]), [4, 4, 4, 3, 5]);
   assert.deepEqual(manifest.profile.maintenanceEffortSplit, { human: 10, ai: 90 });
+  assert.equal(manifest.profile.decisionAuthority, 'ai-led-bounded');
   assert.equal(manifest.projectPayloadDirectory, 'AI经验体系');
   assert.equal(manifest.agentRulesFile, 'AGENTS.md');
 });
@@ -69,7 +100,8 @@ test('SVG 可重复生成，包含语义标题、估计说明、明确角色和�
   assert.equal(svg, renderSvg(copy(manifest.profile)));
   assert.match(svg, /aria-labelledby="title description"/);
   assert.match(svg, /维护投入比（估计）/);
-  assert.match(svg, /人主导/);
+  assert.match(svg, /主要决策方/);
+  assert.match(svg, /AI 主导/);
   assert.match(svg, /非实测/);
   // B 稿新增本地渐变定义，允许 url(#id)，仍禁止外部资源与脚本。
   assert.doesNotMatch(svg, /<script|(?:href|src)="https?:|url\((?!#[a-zA-Z])/);
@@ -111,9 +143,9 @@ test('五维得分统一蓝色且只显示数字，投入条方向与角色数�
 
 test('AI 与人物使用内联装饰图标，保留角色和投入说明文字', () => {
   const svg = renderSvg(manifest.profile);
-  assert.equal((svg.match(/data-icon="ai" aria-hidden="true"/g) ?? []).length, 2);
-  assert.equal((svg.match(/data-icon="human" aria-hidden="true"/g) ?? []).length, 2);
-  for (const label of ['AI 主用', '人主导', 'AI 的维护投入', '人的维护投入']) {
+  assert.equal((svg.match(/data-icon="ai" aria-hidden="true"/g) ?? []).length, 3);
+  assert.equal((svg.match(/data-icon="human" aria-hidden="true"/g) ?? []).length, 1);
+  for (const label of ['AI 主用', 'AI 主导', 'AI 的维护投入', '人的维护投入']) {
     assert.ok(svg.includes(label));
   }
   const shared = copy(manifest.profile);
@@ -191,7 +223,8 @@ test('未知参数失败，不意外写入其他语言产物', () => {
 test('英文共用评分、比例和 Icon，仅本地化说明；未知标签翻译失败关闭', () => {
   const svg = renderSvg(manifest.profile, 'en-US');
   assert.match(svg, /lang="en-US"/);
-  assert.match(svg, /Human-led/);
+  assert.match(svg, /Primary decision-maker/);
+  assert.match(svg, /AI-led/);
   assert.match(svg, /Est\./);
   assert.match(svg, />90%<\/text>/);
   assert.match(svg, />10%<\/text>/);

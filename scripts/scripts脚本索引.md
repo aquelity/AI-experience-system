@@ -9,6 +9,10 @@
 | V1.2 | 2026-11-08 12:14 | GPT-5（Codex） | 中文视觉获确认，支持英文画像与正文评分标准生成；顶部改为图片和章节链接 |
 | V1.3 | 2026-11-08 13:48 | GPT-5（Codex） | 登记中文短入口与 00 详细规则契约测试，说明 CLI 资源构建前置 |
 | V1.4 | 2026-11-12 10:36 | GPT-5 Codex | 英文包已补齐，登记双语包与路径、版本和画像一致性测试 |
+| V1.5 | 2026-11-18 12:53 | GPT-5（Codex） | 登记双语 README 品牌资源、大标题及徽章顺序检查 |
+| V1.6 | 2026-11-18 16:35 | GPT-5（Codex） | 第五维度展示名统一为成果延续性／Output Continuity，保留机器字段和五档，增加防回退测试 |
+| V1.7 | 2026-11-20 11:16 | GPT-5（Codex） | 展示名调整为成果作用域／Output Scope，双语限定说明与五档保持完整 |
+| V1.8 | 2026-11-20 11:21 | GPT-5（Codex） | 英文维度名按最终确认改为 Scope of Effect，生成图片及正文同步 |
 
 ## 一、运行入口
 
@@ -21,6 +25,7 @@
 | `node ./scripts/generate-method-profile.mjs --lang en-US` | 共用同一份评分、比例和角色 ID，生成英文画像及说明 | 是，仅英文 SVG 与英文 README 两组托管块 | 英文画像，不翻译内层方法论包 |
 | `node ./scripts/generate-method-profile.mjs --check --lang en-US` | 检查英文产物一致性 | 否 | 英文发布前检查 |
 | `node --test ./tests/method-profile.test.mjs` | 数据、转义、生成和写入保护测试 | 只写系统临时测试目录 | 中英文画像回归 |
+| `node --test ./tests/readme-brand.test.cjs` | 双语 Banner、大标题、深浅色资源与七枚徽章顺序检查 | 否 | README 品牌回归，无额外依赖；不替代 GitHub 页面渲染检查 |
 | `node --test ./tests/experience-entry.test.mjs` | 检查短入口、下沉规则、相对路径、版本及 CLI 资源一致性 | 否 | 中文规则回归；先在 cli 目录执行 `pnpm build` 生成 assets，该构建需要 CLI 开发依赖 |
 | `node --test ./tests/bilingual-delivery.test.mjs` | 检查两种语言包完整性、版本、托管自检、合并协议、画像翻译快照、相对链接及当前交付说明 | 否 | 双语交付回归；先构建 CLI 资源 |
 

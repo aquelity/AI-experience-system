@@ -1,19 +1,29 @@
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { open } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import fs from 'fs-extra';
 import type { MethodManifest, UserConfig } from './types.js';
-import { descriptorFor, type MethodDescriptor } from './catalog.js';
+import { descriptorFor, methodsAssets, type MethodDescriptor } from './catalog.js';
 import { msg, parseLanguage } from './i18n.js';
-import { validatePackage } from '../lib/catalog-schema.mjs';
+import { validateCatalog, validatePackage } from '../lib/catalog-schema.mjs';
 
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0 && !/[\u0000-\u001f]/u.test(value);
 const component = (value: unknown): value is string => text(value) && value !== '.' && value !== '..' && !/[\\/:]/u.test(value);
 
+function registeredDescriptor(methodId: unknown, language: unknown): MethodDescriptor | undefined {
+  return validateCatalog(JSON.parse(readFileSync(path.join(methodsAssets, 'catalog.json'), 'utf8'))).methods
+    .find(d => d.methodId === methodId && d.language === language);
+}
+
 export function validateManifest(value: unknown): MethodManifest {
-  if (!object(value) || value.schemaVersion !== 1 || value.methodId !== 'ai-experience-system') throw new Error(msg('方法论 manifest 身份或 schemaVersion 无效。', 'Invalid methodology manifest identity or schemaVersion.'));
-  for (const field of ['displayName', 'methodologyVersion', 'baselineVersion', 'language', 'methodologyNumber']) {
+  if (!object(value) || value.schemaVersion !== 1) throw new Error(msg('方法论 manifest 身份或 schemaVersion 无效。', 'Invalid methodology manifest identity or schemaVersion.'));
+  const descriptor = registeredDescriptor(value.methodId, value.language);
+  if (!descriptor) throw new Error('METHOD_IDENTITY_INVALID');
+  const local = descriptor.workflow === 'project-local';
+  if ((value.workflow ?? 'baseline-cycle') !== (local ? 'project-local' : 'baseline-cycle') || (local && value.baselineVersion !== undefined)) throw new Error('METHOD_WORKFLOW_INVALID');
+  for (const field of ['displayName', 'methodologyVersion', 'language', 'methodologyNumber', ...(!local ? ['baselineVersion'] : [])]) {
     if (!text(value[field])) throw new Error(msg(`方法论 manifest 缺少有效字段：${field}`, `Invalid methodology manifest field: ${field}`));
   }
   for (const field of ['packageDirectory', 'projectPayloadDirectory', 'agentRulesFile']) {
@@ -33,10 +43,14 @@ export function validateConfig(value: unknown): UserConfig {
   return value as unknown as UserConfig;
 }
 
-export type ProjectManifest = Pick<MethodManifest, 'schemaVersion' | 'methodId' | 'methodologyVersion' | 'baselineVersion' | 'language'> & { baselineFingerprint?: string };
+export type ProjectManifest = Pick<MethodManifest, 'schemaVersion' | 'methodId' | 'methodologyVersion' | 'baselineVersion' | 'language' | 'workflow'> & { baselineFingerprint?: string };
 
-export function validateProjectManifest(value: unknown): ProjectManifest {
-  if (!object(value) || value.schemaVersion !== 1 || value.methodId !== 'ai-experience-system' || !['methodologyVersion', 'baselineVersion', 'language'].every(field => text(value[field]))) throw new Error(msg('项目 manifest 无效。', 'Invalid project manifest.'));
+export function validateProjectManifest(value: unknown, expectedMethodId = 'ai-experience-system'): ProjectManifest {
+  if (!object(value)) throw new Error(msg('项目 manifest 无效。', 'Invalid project manifest.'));
+  const descriptor = registeredDescriptor(expectedMethodId, value.language);
+  const local = descriptor?.workflow === 'project-local';
+  if (!descriptor || value.schemaVersion !== 1 || value.methodId !== expectedMethodId || !['methodologyVersion', 'language', ...(!local ? ['baselineVersion'] : [])].every(field => text(value[field]))) throw new Error(msg('项目 manifest 无效。', 'Invalid project manifest.'));
+  if (local && (value.workflow !== 'project-local' || value.baselineVersion !== undefined || value.baselineFingerprint !== undefined)) throw new Error('PROJECT_WORKFLOW_INVALID');
   parseLanguage(value.language as string);
   if (value.baselineFingerprint !== undefined && (typeof value.baselineFingerprint !== 'string' || !/^[a-f0-9]{64}$/.test(value.baselineFingerprint))) throw new Error(msg('项目基线指纹无效。', 'Invalid project baseline fingerprint.'));
   return value as unknown as ProjectManifest;
@@ -115,7 +129,7 @@ export async function readMethodRoot(root: string, descriptor?: MethodDescriptor
   await assertNoLinks(root);
   await assertNoLinks(path.join(root, 'method.json'));
   const manifest = validateManifest(await fs.readJson(path.join(root, 'method.json')));
-  const layout = descriptor ?? await descriptorFor(parseLanguage(manifest.language));
+  const layout = descriptor ?? await descriptorFor(parseLanguage(manifest.language), false, undefined, manifest.methodId);
   try { return await validatePackage(root, layout); }
   catch (error) {
     if (error instanceof Error && error.message === 'PACKAGE_VERSION_MISMATCH') throw new Error(msg('method.json 与方法论／基线版本正文不一致。', 'method.json disagrees with the methodology or baseline version text.'));

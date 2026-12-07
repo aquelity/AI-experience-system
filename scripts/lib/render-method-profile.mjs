@@ -1,6 +1,6 @@
 // 纯 SVG 布局，无网络资源；数据及颜色编码不表示综合排名。
 export function renderProfileCard(profile, { axes, consumers, authorities, escapeXml, text: translation }) {
-  const t = translation ?? { language: 'zh-CN', heading: '方法论画像', mode: '镜像模式', primary: '主要使用对象', authority: '关键决策归属', effort: '维护投入比', estimate: '估计', aiEffort: 'AI 的维护投入', humanEffort: '人的维护投入', scope: '适用范围：', footer: '统一 1–5 级 · 作者评估，非实测工时 · 投入比不代表价值或决策权' };
+  const t = translation ?? { language: 'zh-CN', heading: '方法论画像', mode: '镜像模式', primary: '主要使用对象', authority: '主要决策方', effort: '维护投入比', estimate: '估计', aiEffort: 'AI 的维护投入', humanEffort: '人的维护投入', scope: '适用范围：', footer: '统一 1–5 级 · 作者评估，非实测工时 · 投入比不代表价值或决策权' };
   const english = t.language === 'en-US';
   const round = value => Math.round(value * 100) / 100;
   const point = (radius, index) => {

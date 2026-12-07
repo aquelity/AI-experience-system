@@ -15,9 +15,9 @@ This project has two methodology-content version layers. CLI software is version
 
 Both language editions display methodology version **1.0**. The baseline values above identify only the bundled starter template, not a user's current personal library. Users accumulate experience and maintain their own baseline versions after onboarding. Language-family prefixes remain for CLI validation; README headers do not display starter baseline versions.
 
-CLI：`0.1.8`。支持中英文安装、项目接入、只读状态、统一自检区、单项目和批量镜像分发。语言版本分别追踪，不要求数字一致；本次补齐合并到分发的版本同步规则并修正公开说明，正式经验和基线版本不变。
+CLI 独立发布，最新版本见 [npm](https://www.npmjs.com/package/@aquelity/methods)；安装命令默认使用 `@latest`。支持中英文安装、项目接入、只读状态、统一自检区、单项目和批量镜像分发。CLI 更新不要求同步升级方法论或经验基线版本；中英文内容版本分别追踪，不要求数字一致。
 
-CLI `0.1.8` supports Chinese and English installation, project onboarding, read-only status, shared completion checks, and single-project or batch mirror distribution. This update aligns merge-version synchronization and public instructions; formal experience and baseline versions are unchanged. Language versions are tracked independently; matching numbers are not required.
+The CLI is released independently; see [npm](https://www.npmjs.com/package/@aquelity/methods) for the latest version. Installation commands use `@latest` by default. It supports Chinese and English installation, project onboarding, read-only status, shared completion checks, and single-project or batch mirror distribution. CLI updates do not require a methodology or experience-baseline version bump. Chinese and English content versions are tracked independently; matching numbers are not required.
 
 ## 内容范围 / Package Contents
 

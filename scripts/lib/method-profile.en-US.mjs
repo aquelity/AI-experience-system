@@ -1,10 +1,10 @@
 // 仅维护翻译，不复制评分、比例或角色 ID。
 export const ENGLISH = {
-  axes: [['automationLevel', 'Automation'], ['projectGenerality', 'Generality'], ['activationEase', 'Setup ease'], ['maintenanceEase', 'Maintenance ease'], ['outputLongevity', 'Output longevity']],
+  axes: [['automationLevel', 'Automation'], ['projectGenerality', 'Generality'], ['activationEase', 'Setup ease'], ['maintenanceEase', 'Maintenance ease'], ['outputLongevity', 'Scope of Effect']],
   consumers: { 'ai-first': 'AI-first', 'human-first': 'Human-first', 'human-and-ai': 'Human + AI' },
-  authorities: { 'human-led': 'Human-led', hybrid: 'Joint decisions', 'ai-led-bounded': 'Bounded AI-led' },
+  authorities: { 'human-led': 'Human-led', hybrid: 'Human + AI', 'ai-led-bounded': 'AI-led' },
   text: {
-    language: 'en-US', heading: 'Method Profile', mode: 'Mirror mode', primary: 'Primary user', authority: 'Key decisions', effort: 'Maintenance effort', estimate: 'Est.', aiEffort: 'AI maintenance effort', humanEffort: 'Human maintenance effort', scope: 'Scope: ',
+    language: 'en-US', heading: 'Method Profile', mode: 'Mirror mode', primary: 'Primary user', authority: 'Primary decision-maker', effort: 'Maintenance effort', estimate: 'Est.', aiEffort: 'AI maintenance effort', humanEffort: 'Human maintenance effort', scope: 'Scope: ',
     footer: 'Scale 1–5 · Author estimates, not measured hours · Effort share is not value or decision authority'
   },
   title: 'AI Experience System',

@@ -26,7 +26,8 @@ async function fixture(d) {
 }
 
 // 模拟外部 AI 按协议完成落盘，验证真实 CLI 行为；不声称测试能够强制 AI 遵循自然语言。
-for (const d of catalog.methods) {
+// 共享 CLI 接入计划：这些断言属于经验基线循环，不套用到项目独立记忆。
+for (const d of catalog.methods.filter(d => d.methodId === 'ai-experience-system')) {
   test(`${d.language}: 索引单改仍被拒绝，同步现有 manifest 后可备份并分发`, async () => {
     const f = await fixture(d);
     const before = await fs.readJson(f.manifestFile);
